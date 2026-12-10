@@ -1,0 +1,160 @@
+{
+  "name": "fcp-precision",
+  "productName": "FCP PRECISION",
+  "version": "1.6.0",
+  "description": "FCP PRECISION – Feliciano Chiriaco Plugins · mastering (manuale e automatico)",
+  "author": "Feliciano Chiriaco",
+  "license": "AGPL-3.0-only",
+  "main": "main.js",
+  "build": {
+    "appId": "it.felicianochiriaco.precision",
+    "productName": "FCP PRECISION",
+    "files": [
+      "main.js",
+      "preload.js",
+      "account.js",
+      "ui/**/*",
+      "package.json",
+      "!scripts/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../models/yamnet.fcpm",
+        "to": "yamnet.fcpm"
+      },
+      {
+        "from": "../models/LICENSE-MIT-demucs.txt",
+        "to": "LICENSE-DEMUCS.txt"
+      },
+      {
+        "from": "../models/master-model.json",
+        "to": "master-model.json"
+      },
+      {
+        "from": "../models/yamnet-classes.txt",
+        "to": "yamnet-classes.txt"
+      },
+      {
+        "from": "../models/NOTICE.txt",
+        "to": "NOTICE-YAMNET.txt"
+      },
+      {
+        "from": "../models/LICENSE-APACHE-2.0.txt",
+        "to": "LICENSE-YAMNET.txt"
+      },
+      {
+        "from": "../LICENSE.txt",
+        "to": "LICENSE.txt"
+      }
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dir"
+        }
+      ],
+      "identity": null,
+      "icon": "build/icon.png",
+      "x64ArchFiles": "Contents/Resources/precisiond",
+      "extraResources": [
+        {
+          "from": "../build/precisiond",
+          "to": "precisiond"
+        }
+      ]
+    },
+    "afterPack": "scripts/adhoc-sign.js",
+    "electronVersion": "33.4.11",
+    "npmRebuild": false,
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "FCP-PRECISION-${version}-win-setup.${ext}",
+      "extraResources": [
+        {
+          "from": "../build/win-x64/precisiond.exe",
+          "to": "precisiond.exe"
+        },
+        {
+          "from": "../build/win-x64/FCP PRECISION.vst3",
+          "to": "FCP PRECISION.vst3"
+        },
+        {
+          "from": "../build/win-x64/suite",
+          "to": "suite"
+        },
+        {
+          "from": "../models/demucs-vocals.fcpm",
+          "to": "demucs-vocals.fcpm"
+        },
+        {
+          "from": "../third_party/eigen/COPYING.MPL2",
+          "to": "LICENSE-EIGEN-MPL2.txt"
+        },
+        {
+          "from": "../third_party/asiosdk/LICENSE.txt",
+          "to": "LICENSE-ASIO-SDK.txt"
+        }
+      ],
+      "extraFiles": [
+        {
+          "from": "../installer/win/README - License and privacy.txt",
+          "to": "README - License and privacy.txt"
+        },
+        {
+          "from": "../installer/win/LEGGIMI - Licenza e privacy.txt",
+          "to": "LEGGIMI - Licenza e privacy.txt"
+        },
+        {
+          "from": "../../VIXER/FCP-FACTORY-app/dist/FCP-Factory-win-setup.exe",
+          "to": "FCP-Factory-win-setup.exe"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "FCP PRECISION",
+      "license": "../LICENSE.txt",
+      "include": "../installer/win/precision.nsh"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "AudioVideo",
+      "synopsis": "Mastering: manual and automatic",
+      "artifactName": "FCP-PRECISION-${version}-linux-x64.${ext}",
+      "extraResources": [
+        {
+          "from": "../build/linux-x64/precisiond",
+          "to": "precisiond"
+        },
+        {
+          "from": "../third_party/eigen/COPYING.MPL2",
+          "to": "LICENSE-EIGEN-MPL2.txt"
+        }
+      ]
+    },
+    "copyright": "© 2026 Feliciano Chiriaco Plugins"
+  }
+}

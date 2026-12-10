@@ -1,0 +1,21 @@
+FCP PRECISION - modello di riconoscimento dei suoni
+
+yamnet.fcpm e yamnet-classes.txt derivano da YAMNet (Google), distribuito con licenza Apache 2.0:
+  https://github.com/tensorflow/models/tree/master/research/audioset/yamnet
+  pesi originali: https://storage.googleapis.com/audioset/yamnet.h5
+  testo della licenza: https://www.apache.org/licenses/LICENSE-2.0
+
+Modifiche: i pesi sono stati convertiti nel formato del motore di PRECISION con tools/convert-yamnet.py
+(normalizzazione fusa nei pesi delle convoluzioni). L'architettura e le classi (AudioSet, 521) non sono cambiate.
+L'inferenza in engine/src/Classifier.cpp e' scritta da zero per PRECISION.
+
+FCP PRECISION - modello di separazione della voce
+
+demucs-vocals.fcpm deriva da HTDemucs v4 "htdemucs_ft" (Meta Platforms, Inc.), distribuito con licenza MIT:
+  https://github.com/facebookresearch/demucs
+  pesi originali (specialista della voce): https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/04573f0d-f3cf25b2.th
+  testo della licenza: LICENSE-MIT-demucs.txt (Copyright (c) Meta Platforms, Inc. and affiliates.)
+
+Modifiche: i pesi (float16) sono stati copiati senza cambiamenti nel formato del motore di PRECISION con
+tools/convert-demucs.py. L'architettura non e' cambiata. L'inferenza in engine/src/Separate.cpp e' una
+riscrittura in C++ di demucs/htdemucs.py e moduli collegati (stessa licenza MIT per le parti derivate).

@@ -1,0 +1,518 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FCP PRECISION 1.5 · Manual</title>
+<style>/*CSS*/</style>
+<body>
+<section class="cover">
+<!--LOGO-->
+<div class="t">Mastering app and AU / VST3 plug-in</div>
+<div class="s">Assistant with genre recognition, machine learning and voice protection · full manual chain of eleven modules · EBU R128 and true peak meters</div>
+<span class="v">VERSION 1.5 · USER MANUAL</span>
+<div class="f">© 2026 Feliciano Chiriaco Plugins · felicianochiriaco.it · free and open source software (GNU AGPL-3.0-only)<br>macOS 11 or later (Apple Silicon and Intel), 64-bit Windows 10 / 11 and Linux (Beta) · app, Audio Unit and VST3</div>
+</section>
+
+<h2>Contents</h2>
+<ul class="toc">
+<li>1. What PRECISION is</li><li>2. Installation</li><li>3. First start: email and licence</li><li>4. Quick start with the Assistant</li>
+<li>5. The window</li><li>6. The chain: order, adding and removing modules</li><li>7. Knobs, buttons and help</li>
+<li>8. Input</li><li>9. M/S EQ</li><li>10. Equalizer</li><li>11. Passive EQ</li><li>12. De-esser</li><li>13. Dynamics (multiband)</li>
+<li>14. Colour compressor</li><li>15. Glue (bus compressor)</li><li>16. Transient shaper</li><li>17. Saturation</li><li>18. Stereo</li>
+<li>19. Clipper</li><li>20. Limiter</li><li>21. Meters and analysis</li><li>22. Comparing: MASTER / ORIGINAL and Level match</li>
+<li>23. The Assistant in detail</li><li>24. Voice protection and saturation guard</li><li>25. Reference track</li><li>26. Presets</li>
+<li>27. Export (app)</li><li>28. The plug-in in the DAW and REAPER tips</li><li>29. Keyboard and mouse</li><li>30. FAQ</li><li>31. Credits and licences</li>
+</ul>
+
+<h2 id="what">1. What PRECISION is</h2>
+<p>FCP PRECISION is mastering software by Feliciano Chiriaco. One C++ audio engine runs in three forms that share the same sound and the same interface: the <b>app</b> (open a file, master it, export a WAV), the <b>Audio Unit</b> (Mac only) and the <b>VST3 plug-in</b> (on the master bus of your DAW).</p>
+<p>You can work in two ways, and mix them freely:</p>
+<ul>
+<li><b>Automatic</b>: the <b>Assistant</b> listens to the track, recognizes the genre, and sets the whole chain (EQ, compressors, stereo, clipper, limiter) to reach the loudness target, with notes that explain every choice. It fills the same controls you see in the modules, so you start from the automatic result and fine-tune.</li>
+<li><b>Manual</b>: every module of the chain has its own panel, drawn like a piece of studio hardware, with knobs, switches, meters and graphs.</li>
+</ul>
+<h3>What is new in 1.5</h3>
+<ul>
+<li>Two new modules: <b>Passive EQ</b> (stepped boost and cut bands with a live analyzer) and <b>Colour compressor</b> (vari-mu style mastering compressor with tube colour and M/S mode).</li>
+<li>Redesigned modules: <b>Clipper</b> (gain, slope, output, Sat, ceiling, 4x/8x, GR and over LEDs), <b>Stereo</b> (shuffle, space, width in dB, trims, Solo side, three-band width, goniometer), <b>De-esser</b> (Full mix / Solo vocal, sensitivity, amount, auto, smooth, voiced and sibilant EQ, listen), <b>Glue</b> (stepped controls, VU, oversampling), <b>Multiband</b> (spectrum, band regions, range, knee, compress/expand), <b>Saturation</b> (five styles, punish, filters, tone, focus) and <b>Transient shaper</b> (attack, pump, sustain, speed, clip, mix, before/after display).</li>
+<li>A new <b>Assistant</b>: gain staging, clean EQ for cuts and passive EQ for boosts, de-esser only when sibilants are excessive, Glue plus Colour compressor for density, multiband only when the genre profile needs it, clipper limited to a few dB, limiter, machine-learning optimizer, <b>voice protection</b> and the new <b>saturation guard</b>.</li>
+<li><b>Controller pages for Ableton Push</b> and other hardware controllers: every module is reachable from eight knobs that follow the selected page (chapter 28).</li>
+</ul>
+<div class="fig"><img src="shots/window-en.jpg"><i>The PRECISION window (app, dark theme): top bar, display, chain of modules, panel of the selected module (here the Assistant) and meters on the right.</i></div>
+
+<h2 id="install">2. Installation</h2>
+<p>PRECISION is distributed for <b>macOS 11 (Big Sur) or later</b>, with one installer for Apple Silicon Macs and one for Intel Macs (Apple menu › About This Mac › Chip or Processor tells you which one you need). There is also a version for <b>Windows 10 / 11</b> and one for <b>Linux</b> (64 bit), for now in <b>Beta</b>: see below.</p>
+<p>Download PRECISION from its page on felicianochiriaco.it or from <b>FCP Factory</b>: the <b>Download</b> button picks the right file for your system (Apple Silicon or Intel Mac, Windows, Linux).</p>
+<div class="fig"><img src="shots/factory-precision.png"><i>The PRECISION card in FCP Factory: Download for your system, Open if it is already installed, Web page for the page on the site.</i></div>
+<h3>macOS</h3>
+<p>The installer <code>FCP-PRECISION-1.5.x.pkg</code> installs:</p>
+<table><tr><th>What</th><th>Where</th></tr>
+<tr><td>FCP PRECISION.app</td><td>Applications</td></tr>
+<tr><td>Audio Unit (FCP PRECISION.component)</td><td>/Library/Audio/Plug-Ins/Components</td></tr>
+<tr><td>VST3 (FCP PRECISION.vst3)</td><td>/Library/Audio/Plug-Ins/VST3</td></tr>
+<tr><td>Voice separation model (HTDemucs, 84 MB) and its MIT licence</td><td>/Library/Application Support/FCP PRECISION (one copy shared by app and plug-ins)</td></tr>
+<tr><td>FCP Factory (the free app to download and update all FCP software, manuals and videos)</td><td>Applications</td></tr></table>
+<ol>
+<li>Double-click the <code>.pkg</code>. The package is not signed with an Apple developer certificate: if macOS blocks it, <b>right-click › Open</b>.</li>
+<li>Follow the installer. At the end it refreshes the list of Audio Units, so your DAW finds the plug-in at the next scan.</li>
+<li>Open your DAW and rescan the plug-ins if needed. The plug-in is called <b>FCP PRECISION</b> (manufacturer Feliciano Chiriaco Plugins; AU codes <code>aufx Prcs Fcpl</code>).</li>
+</ol>
+<div class="note">Put PRECISION as the <b>last effect on the master bus</b> (or on the stereo track of the mix). It adds a few milliseconds of latency (the true peak limiter looks ahead), which the DAW compensates automatically.</div>
+<h3>Windows 10 / 11 (Beta)</h3>
+<p>The setup <code>FCP-PRECISION-1.5.x-win-setup.exe</code> (64 bit) installs:</p>
+<table><tr><th>What</th><th>Where</th></tr>
+<tr><td>FCP PRECISION (app)</td><td>C:\Program Files\FCP PRECISION (or the folder you choose), with a Start menu shortcut</td></tr>
+<tr><td>VST3 (FCP PRECISION.vst3) with the full window, as on the Mac</td><td>C:\Program Files\Common Files\VST3</td></tr>
+<tr><td>Voice separation model (HTDemucs, 84 MB)</td><td>C:\ProgramData\FCP PRECISION (one copy for app and plug-in)</td></tr>
+<tr><td>FCP Factory (offered at the end of the setup), README and LEGGIMI</td><td>in the app folder</td></tr></table>
+<p>The setup is not signed: if Windows says “Windows protected your PC”, click <b>More info › Run anyway</b>. The plug-in window uses the web component of Windows 10 and 11, already present on most computers: if it stays empty, update Windows (the audio and the DAW controls work anyway). There is no Audio Unit on Windows: it exists only on the Mac.</p>
+<h3>Linux (Beta)</h3>
+<p>The archive <code>FCP-PRECISION-1.5.x-linux-x64.tar.gz</code> (64 bit, glibc 2.28 or later: Ubuntu 20.04, Debian 10, Fedora 29 and later) contains the app (AppImage), the VST3 plug-in, the voice model, <code>install.sh</code>, README, LEGGIMI and FCP Factory.</p>
+<ol>
+<li>Extract the archive and run <code>./install.sh</code> in its folder: it copies the plug-in to <code>~/.vst3</code> and the voice model to <code>~/.config/FCP PRECISION</code>, without administrator rights. To remove everything: <code>./install.sh --uninstall</code>.</li>
+<li>Start the app with a double click on the AppImage (if needed: right click › Properties › Permissions › “Allow executing as program”). Some distributions need the package <code>libfuse2</code>.</li>
+<li>In the DAW (REAPER, Bitwig, Ardour…) rescan the plug-ins.</li>
+</ol>
+<p>On Linux the plug-in, for now, shows the <b>controls of the DAW</b>: every parameter, automatable. The full window with the Assistant comes in a next version; meanwhile use the app for the automatic master.</p>
+
+<h2 id="email">3. First start: email and licence</h2>
+<p>Every FCP software asks for an email. At the first start a window asks for yours. The email is registered by Feliciano Chiriaco Plugins and added to the FCP mailing list for updates (unsubscribe anytime with the link in every email). Without a valid email the app does not process audio and the plug-in passes the audio through untouched.</p>
+<ul>
+<li>The email is shared by the app and the plug-ins: enter it once. It is stored in <code>account.json</code>, in the FCP PRECISION folder of the user data: Mac <code>~/Library/Application Support</code>, Windows <code>%APPDATA%</code>, Linux <code>~/.config</code>.</li>
+<li>Offline? The email is accepted after a local check, and registered at the next start.</li>
+<li>To change it: click the <b>PRECISION logo</b> (About) › Email › Change.</li>
+</ul>
+<p><b>Licence and donation.</b> PRECISION is free and open source (GNU AGPL-3.0) and works completely. If it helps your music, a donation to MID SIDE APS (the association that funds Feliciano Chiriaco Plugins) is suggested: 10 €. Without a donation a small window asks you to wait 8 seconds at each start (in the plug-in: when you open your DAW). After a donation, enter the same email in <b>About › License</b> and the window no longer appears (an internet connection is needed once to check it).</p>
+
+<h2 id="quick">4. Quick start with the Assistant</h2>
+<h3>In the app</h3>
+<ol>
+<li><b>Open track…</b> (or drop a file on the window): WAV, AIFF, MP3, M4A/AAC, FLAC, ALAC or CAF (on Windows and Linux: WAV, AIFF, MP3 or FLAC).</li>
+<li>Click <b>Assistant</b> at the start of the chain. Leave the genre on <b>Recognize</b> (or choose it), choose the <b>Target</b> (From genre, Streaming −14, Apple Music −16, Club/CD −9, Broadcast −23 or Custom) and the <b>True peak ceiling</b> (−1.0, −0.3 or −2.0 dBTP).</li>
+<li>Optional: choose a <b>Reference</b> track.</li>
+<li>Press <b>✦ Analyse and master</b>. A full master of a three-minute track takes about a minute; the progress of the machine-learning stage is shown at the top.</li>
+<li>Read the <b>notes</b> under the button: each one tells what the Assistant did and why.</li>
+<li>Press <b>Space</b> to listen, <b>B</b> to switch MASTER / ORIGINAL, and turn on <b>Level match</b> to compare at the same loudness.</li>
+<li>Fine-tune any module, then <b>Export…</b>.</li>
+</ol>
+<h3>In the plug-in</h3>
+<ol>
+<li>Insert PRECISION on the master bus and open its window.</li>
+<li>Press <b>Listen</b> and play the track in the DAW: 20–30 seconds of the loudest part are enough (at most 120 s are recorded, only the blocks with signal). Press <b>Stop</b>.<br>In REAPER you can press <b>From REAPER</b> instead (chapter 28); you can also <b>Open</b> a file from disk.</li>
+<li>Choose genre, target and ceiling, then <b>✦ Analyse and master</b>. The new settings arrive in the DAW as automation (undo works).</li>
+<li>Render or bounce the master with the DAW as usual.</li>
+</ol>
+<div class="fig"><img src="shots/panel-assist-en.jpg"><i>The Assistant panel: genre, target, true peak ceiling, reference, what the YAMNet model recognized, the Analyse and master button and the notes (example notes).</i></div>
+
+<h2 id="window">5. The window</h2>
+<div class="fig"><img src="shots/header-en.jpg"><i>Top bar.</i></div>
+<table><tr><th>Element</th><th>What it does</th></tr>
+<tr><td>PRECISION logo</td><td>About: version, email, licence, donation, source code, third-party components.</td></tr>
+<tr><td>Listen / Stop</td><td>Plug-in only: records the track while the DAW plays it, for the Assistant and the displays.</td></tr>
+<tr><td>From REAPER</td><td>Plug-in in REAPER only: loads the audio file of the selected item (chapter 28).</td></tr>
+<tr><td>Open track…</td><td>Opens a file (also drag and drop). Shows name, sample rate and bit depth.</td></tr>
+<tr><td>⏮ ▶ clock</td><td>App only: go to start, play / pause (Space), position and length.</td></tr>
+<tr><td>MASTER / ORIGINAL</td><td>Compare the processed and the original signal (key B), with a 10 ms crossfade and the same time alignment.</td></tr>
+<tr><td>Level match</td><td>Turns the master down to the loudness of the original (the value in dB is shown next to it).</td></tr>
+<tr><td>Audio pill</td><td>Audio output in use (app); click it to choose another one. "no audio": analysis and export still work, listening does not.</td></tr>
+<tr><td>EN / IT</td><td>Language of the interface (shared by app and plug-in).</td></tr>
+<tr><td>?</td><td>Quick guide (one minute), shown also at the first start.</td></tr>
+<tr><td>◐</td><td>Dark / light theme.</td></tr>
+<tr><td>Export…</td><td>App only: writes the master (chapter 27).</td></tr></table>
+<h4>Choosing the audio output (app)</h4>
+<p>Click the audio pill (♪ and the device name) to open <b>Audio output</b>. In <b>Device</b> choose the audio interface or output to listen on, or <b>System default</b>, which follows the output chosen in the system. On <b>Windows</b> there is also <b>Driver</b>: <b>WASAPI</b> (recommended for the computer's own sound card), <b>DirectSound</b>, <b>MME</b> and <b>ASIO</b> for professional audio interfaces (it appears when at least one ASIO driver is installed; each ASIO driver is a device). On <b>Linux</b>: PulseAudio / PipeWire, ALSA and JACK. The Mac has Core Audio only, so the Driver row is hidden. ↻ searches the devices again (after you connect an interface).</p>
+<p>The choice is saved and comes back at the next start. If the chosen interface is not connected, or is unplugged while playing, PRECISION switches to the system default output and tells you. With ASIO the track plays at its own sample rate (44.1, 48, 96 kHz…): if the interface does not support it, PRECISION uses the default output. In the plug-in the output is the DAW's, so this menu is not there.</p>
+<div class="fig"><img src="shots/audio-output-en.png"><i>The Audio output menu on the Mac: chosen device and sample rate in use. On Windows the Driver row (WASAPI, DirectSound, MME, ASIO) is above it.</i></div>
+<h3>The display</h3>
+<p>Six views, also with the keys <b>1–6</b>:</p>
+<table><tr><th>View</th><th>What it shows</th></tr>
+<tr><td>Spectrogram</td><td>Frequency over time, before, after or both (split), with the waveform over it (<b>Wave</b> slider) and an adjustable colour range (<b>Range</b>, 60–140 dB).</td></tr>
+<tr><td>Waveform</td><td>The waveform of the original and of the master.</td></tr>
+<tr><td>Sonogram</td><td>Live scrolling spectrogram while playing.</td></tr>
+<tr><td>Spectrum</td><td>Live spectrum, before/after, with held peaks and the EQ curve.</td></tr>
+<tr><td>Loudness</td><td>Short-term and momentary loudness over time, with the line of the target.</td></tr>
+<tr><td>Stereo</td><td>Vectorscope and correlation over time.</td></tr></table>
+<p>Mouse: <b>wheel</b> zooms in time, <b>Shift + wheel</b> scrolls, <b>click</b> sets the play position, <b>double click</b> (or ⤢) shows the whole track. Under the display a readout shows time, frequency and level under the mouse.</p>
+
+<h2 id="chain">6. The chain: order, adding and removing modules</h2>
+<div class="fig"><img src="shots/chain-en.jpg"><i>The chain with all eleven movable modules. The coloured bar at the bottom of a tile shows its gain reduction.</i></div>
+<p>The signal always enters at <b>Input</b> and leaves through the <b>Limiter</b>. Between them sit up to eleven <b>movable modules</b>. Default order:</p>
+<div class="chain"><span class="f">Input</span><em>›</em><span>M/S EQ</span><em>›</em><span>Equalizer</span><em>›</em><span class="n">Passive EQ</span><em>›</em><span>De-esser</span><em>›</em><span>Dynamics</span><em>›</em><span class="n">Colour comp</span><em>›</em><span>Transient</span><em>›</em><span>Saturation</span><em>›</em><span>Stereo</span><em>›</em><span>Clipper</span><em>›</em><span>Glue</span><em>›</em><span class="f">Limiter</span></div>
+<ul>
+<li><b>Click a tile</b> to open its panel. The small text under the name summarizes the settings (for example <i>4.0:1 · −22.0 dB</i>).</li>
+<li><b>The dot</b> on a tile switches the module on and off (bypass) without removing it.</li>
+<li><b>Drag a tile</b> onto another to move it: drop on the left or right half of the target tile. The new order is saved with the settings (and in the DAW project).</li>
+<li><b>+ Module</b> adds an optional module: De-esser, Transient, Saturation, Glue, Clipper, Passive EQ and Colour compressor. <b>×</b> on an optional tile removes it from the chain. M/S EQ, Equalizer, Dynamics and Stereo are always in the chain (switch them off with the dot).</li>
+<li><b>Presets</b> opens the presets menu (chapter 26); <b>Reset</b> sets every parameter back to its default.</li>
+</ul>
+<div class="fig tiny"><img src="shots/addmenu-en.jpg"><i>+ Module: the optional modules not yet in the chain.</i></div>
+<div class="tip">When you press <i>Analyse and master</i> with the default order, the Assistant arranges the chain like an analog mastering chain: M/S EQ › Equalizer › Passive EQ › De-esser › Glue › Colour comp › Dynamics › Saturation › Transient › Stereo › Clipper › (gain) › Limiter. If you have changed the order yourself, it keeps yours.</div>
+
+<h2 id="knobs">7. Knobs, buttons and help</h2>
+<ul>
+<li><b>Knobs</b>: drag vertically; <b>Shift</b> for fine steps; the <b>wheel</b> also works; <b>double click</b> returns to the default value. Some knobs are <b>stepped</b> like the hardware (Glue attack, release, ratio and S/C HPF; Passive EQ frequencies).</li>
+<li><b>LED buttons</b> light up when on (Sat, Auto, Punish, Thump, Steep, Clip, Solo side, In…).</li>
+<li><b>Help</b>: leave the mouse over any control for a moment: a box explains what it does and shows its default value. It works in the plug-in too (on Mac and Windows).</li>
+<li>Every control is a parameter of the plug-in: all of them can be automated in the DAW.</li>
+</ul>
+
+<h2 id="input">8. Input</h2>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Input gain</td><td class="r">−24 … +24 dB (0)</td><td>Level into the chain. Brings a quiet or too hot mix to a healthy level before processing. The panel shows sample peak and true peak of the track and where the peak enters with the current gain.</td></tr></table>
+<p>The thresholds of Glue, Colour compressor, multiband, saturation and clipper work best when the chain is hit at a nominal level. The Assistant sets the input so that the chain works at about <b>−18 LUFS</b> (like 0 VU in an analog studio).</p>
+
+<h2 id="ms">9. M/S EQ</h2>
+<div class="fig"><img src="shots/panel-ms-en.jpg"><i>M/S EQ: Mid curve and Side curve, band selector, dynamic bands.</i></div>
+<p>An equalizer that works separately on the <b>Mid</b> (centre: voice, kick, bass) and the <b>Side</b> (the stereo difference: reverbs, wide guitars, pads) — or, in <b>L/R</b> mode, on the left and right channel. Drag the points on the graph; the wheel on a point changes the Q; double click resets it.</p>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>M/S · L/R</td><td class="r">switch</td><td>Mid/Side (centre and sides) or Left/Right (each channel with its own curve).</td></tr>
+<tr><td>Stereo · Mid · Side</td><td class="r">switch</td><td>Listen to one channel only, in mono. Monitoring only: the export is never affected.</td></tr>
+<tr><td>Mid low (shelf)</td><td class="r">30–400 Hz, ±12 dB</td><td>Low shelf on the Mid.</td></tr>
+<tr><td>Mid bell</td><td class="r">100 Hz–10 kHz, ±12 dB, Q 0.3–4</td><td>Bell on the Mid: for example presence of the voice around 3 kHz.</td></tr>
+<tr><td>Mid high (shelf)</td><td class="r">2–20 kHz, ±12 dB</td><td>High shelf on the Mid.</td></tr>
+<tr><td>Side low cut</td><td class="r">0–400 Hz (120)</td><td>Cuts the Side below this frequency (right channel in L/R): <b>mono bass</b>, tighter low end, safer for vinyl and clubs. 0 = off.</td></tr>
+<tr><td>Side bell</td><td class="r">200 Hz–10 kHz, ±12 dB, Q 0.3–4</td><td>Bell on the Side.</td></tr>
+<tr><td>Side high (shelf)</td><td class="r">2–20 kHz, ±12 dB</td><td>High shelf on the Side: "air" on the sides.</td></tr>
+<tr><td>Dyn / Thr (each band)</td><td class="r">±12 dB / −60…0 dB</td><td>Dynamic EQ: negative Dyn turns the band down only when it gets louder than the threshold; positive turns it up. 0 = static.</td></tr>
+<tr><td>Attack / Release</td><td class="r">0.5–200 ms / 10–2000 ms</td><td>Speed of the dynamic bands (shared with the Equalizer).</td></tr></table>
+
+<h2 id="eq">10. Equalizer</h2>
+<div class="fig"><img src="shots/panel-eq-en.jpg"><i>Equalizer: interactive curve and the five bands.</i></div>
+<p>The clean stereo equalizer. The Assistant uses it for <b>cuts</b> (boosts go to the Passive EQ). Choose a band with the buttons (High-pass, Low, Low-mid, High-mid, High) or drag its point on the graph.</p>
+<table><tr><th>Band</th><th>Range</th><th>Notes</th></tr>
+<tr><td>High-pass</td><td class="r">0–300 Hz (20)</td><td>Butterworth 24 dB/oct; removes sub rumble. Off at the left end.</td></tr>
+<tr><td>Low (shelf)</td><td class="r">30–400 Hz, ±12 dB</td><td></td></tr>
+<tr><td>Low-mid (bell)</td><td class="r">80–1500 Hz, ±12 dB, Q 0.3–4</td><td>Mud, boxiness (200–400 Hz).</td></tr>
+<tr><td>High-mid (bell)</td><td class="r">800 Hz–12 kHz, ±12 dB, Q 0.3–4</td><td>Presence, harshness (2–5 kHz).</td></tr>
+<tr><td>High (shelf)</td><td class="r">3–20 kHz, ±12 dB</td><td>Air.</td></tr>
+<tr><td>Dyn / Thr</td><td class="r">±12 dB / −60…0 dB</td><td>Each band (except the high-pass) can be dynamic, as in the M/S EQ. The dashed line on the graph shows the full range, the light line the movement now.</td></tr></table>
+<p class="tip">Q: low = wide and gentle, high = narrow and precise. In mastering, moves of 0.5–2 dB with wide curves are usually enough.</p>
+
+<h2 id="peq">11. Passive EQ <span class="mu" style="font-size:10pt">(new in 1.5)</span></h2>
+<div class="fig"><img src="shots/panel-peq-en.jpg"><i>Passive EQ: low, mid and high sections with concentric knobs, analyzer with the response curve, output.</i></div>
+<p>An equalizer in the style of the passive tube-era units: <b>separate bands for boost and for cut</b>, <b>stepped frequencies</b>, broad musical curves and a very light transformer colour. Each section has a concentric knob: the <b>outer ring</b> chooses the frequency (stepped), the <b>centre</b> the amount.</p>
+<table><tr><th>Section</th><th>Frequency steps</th><th>Amount</th></tr>
+<tr><td>Low Boost</td><td class="r">10 15 18 26 40 54 80 120 180 240 380 550 Hz (54)</td><td class="r">0–17 dB</td></tr>
+<tr><td>Low Atten</td><td class="r">30 42 60 95 140 180 270 400 600 900 1200 Hz (180)</td><td class="r">0–22 dB</td></tr>
+<tr><td>Low-mid Boost / Cut <span class="mu">(1.6)</span></td><td class="r">100 150 200 250 300 400 500 600 700 800 1000 Hz (300)</td><td class="r">Boost 0–10 dB · Cut 0–12 dB</td></tr>
+<tr><td>Low-mid Q <span class="mu">(1.6)</span></td><td class="r">0.1 (sharp) – 1 (broad), 0.5</td><td>Width of the Low-mid section.</td></tr>
+<tr><td>Mid Boost</td><td class="r">220 320 470 720 1k 1.3k 1.8k 2.3k 2.8k 3.3k 4k 4.8k Hz (1.8k)</td><td class="r">0–10 dB</td></tr>
+<tr><td>Mid Atten</td><td class="r">1k 1.2k 1.6k 1.9k 2.4k 2.9k 3.5k 4.3k 5k 6k 7.5k 8.6k Hz (2.9k)</td><td class="r">0–11.5 dB</td></tr>
+<tr><td>High-mid Boost / Cut <span class="mu">(1.6)</span></td><td class="r">2k 2.5k 3k 3.5k 4k 4.5k 5k 6k 7k 8k 10k Hz (4.5k)</td><td class="r">Boost 0–10 dB · Cut 0–12 dB</td></tr>
+<tr><td>High-mid Q <span class="mu">(1.6)</span></td><td class="r">0.1 (sharp) – 1 (broad), 0.5</td><td>Width of the High-mid section.</td></tr>
+<tr><td>High Boost</td><td class="r">3k 5k 7k 8.6k 10k 12k 13k 15k 16k 17k 18k 20k Hz (12k)</td><td class="r">0–12.5 dB</td></tr>
+<tr><td>Bandwidth</td><td class="r">0.1 (sharp) – 1 (broad), 0.45</td><td>Width of the high boost.</td></tr>
+<tr><td>High Atten</td><td class="r">580 780 1.2k 1.8k 2.5k 3.9k 5.2k 7.8k 11k 14k 18k 19.5k Hz (7.8k)</td><td class="r">0–14.5 dB</td></tr>
+<tr><td>Output</td><td class="r">−12 … +6 dB (0)</td><td>Level after the passive EQ.</td></tr>
+<tr><td>Stereo / Dual mono <span class="mu">(1.6)</span></td><td class="r">toggle</td><td>In Dual mono the right channel has its own settings; with <b>Link</b> it follows the left.</td></tr>
+<tr><td>In</td><td class="r">LED</td><td>On / off.</td></tr></table>
+<p>Boost and cut on the same region interact: a <b>low boost together with a low cut</b> gives the classic resonant shelf (more weight at the bottom, a dip just above it, cleaner low-mids). The <b>Analyzer</b> shows the live spectrum (grey = input, blue = output) and the response of the EQ (amber), with a dot for every active section.</p>
+<div class="tip">Start with the low boost at 54 or 80 Hz and a little low attenuation at 180–270 Hz; add 1–3 dB of high boost at 10–16 kHz with a broad bandwidth for air.</div>
+
+<h2 id="deess">12. De-esser</h2>
+<div class="fig"><img src="shots/panel-deess-en.jpg"><i>De-esser: mode, sensitivity and amount on the left; detection graph with the Voiced EQ (ice) and Sibilants EQ (amber) on the right.</i></div>
+<p>A smart de-esser: a detector continuously tells <b>sibilants</b> (S, T, Z) from <b>voiced</b> sounds and treats each with its own EQ. The sibilant parts get a dynamic cut centred on the sibilant frequency; the voiced parts get a gentle high shelf.</p>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Full mix · Solo vocal</td><td class="r">switch (Full mix)</td><td>Full mix: detection on the Mid only and the cut only on the sibilant band, never wideband. Solo vocal: a wider sibilant curve, for a voice track.</td></tr>
+<tr><td>Sensitivity</td><td class="r">0–100 % (50)</td><td>How easily a sound is taken as a sibilant: higher = more S, T and Z treated.</td></tr>
+<tr><td>Amount</td><td class="r">0–100 % (50)</td><td>How deep the sibilants EQ cuts, as a share of the Range.</td></tr>
+<tr><td>Auto</td><td class="r">LED (on)</td><td>Adapts the detection to the running level of the track, so it works the same on quiet and loud parts.</td></tr>
+<tr><td>Smooth</td><td class="r">0–100 % (50)</td><td>Detector speed: low = fast and sharp, high = slow and smooth.</td></tr>
+<tr><td>Gain</td><td class="r">−12 … +12 dB (0)</td><td>Level after the de-esser.</td></tr>
+<tr><td>Dry/Wet</td><td class="r">0–100 % (100)</td><td>Blend between dry and de-essed signal.</td></tr>
+<tr><td>Frequency</td><td class="r">3–12 kHz (6.5 kHz)</td><td>Centre of the sibilants EQ: 5–8 kHz for most voices.</td></tr>
+<tr><td>Range</td><td class="r">0–12 dB (6)</td><td>Maximum cut of the sibilants EQ.</td></tr>
+<tr><td>Voiced</td><td class="r">−6 … +6 dB (0)</td><td>High shelf on the voiced parts (not the sibilants); it can also brighten.</td></tr>
+<tr><td>Listen: Voiced / Sibilants</td><td class="r">LED</td><td>Listen only to the voiced or only to the sibilant parts. Monitoring only: the export is never affected.</td></tr></table>
+<p>On the graph: drag the <b>amber point</b> left/right for the frequency and up/down for the range; drag the <b>ice point</b> up/down for the Voiced EQ. Dashed line = maximum cut, full line = cut now. The bars on the right show the sibilance detected (S) and the reduction (GR).</p>
+<div class="note">Rap and modern pop masters have bright, forward sibilants: it is part of the sound. Use the de-esser when the S really hurt, with moderate Amount (30–50 %), and check with <i>Listen › Sibilants</i> that only the S are taken.</div>
+
+<h2 id="comp">13. Dynamics (multiband compressor)</h2>
+<div class="fig"><img src="shots/panel-comp-en.jpg"><i>Dynamics: spectrum with the three band regions, the gain curve, the handles of the thresholds and the crossovers; the band card on the right.</i></div>
+<p>A three-band compressor (Linkwitz-Riley 24 dB/oct crossovers that sum flat), or a classic single-band compressor. The graph shows the live spectrum (grey = input, blue = output), the three bands coloured (amber low, ice mid, violet high), the reduction of each band now and the resulting gain curve.</p>
+<ul><li>Drag a <b>coloured handle</b> up/down for the threshold of its band; drag the <b>white lines</b> for the crossovers; click a band to edit it in the card.</li></ul>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Multiband · Single band</td><td class="r">switch</td><td>Three bands, or one compressor on the whole signal (uses the MID controls).</td></tr>
+<tr><td>LOW · MID · HIGH</td><td class="r">tabs</td><td>Band shown in the card.</td></tr>
+<tr><td>Low / high crossover</td><td class="r">40–800 Hz (150) / 1–12 kHz (3 k)</td><td>On the graph.</td></tr>
+<tr><td>Threshold</td><td class="r">−60 … 0 dB (−18)</td><td>Level above which the band is compressed (below which it is expanded, in Expand).</td></tr>
+<tr><td>Range</td><td class="r">0–30 dB (30)</td><td>Maximum gain change of the band.</td></tr>
+<tr><td>Attack</td><td class="r">0.1–200 ms</td><td>Defaults 50 / 15 / 5 ms (low / mid / high).</td></tr>
+<tr><td>Release</td><td class="r">10–2000 ms</td><td>Defaults 300 / 120 / 80 ms.</td></tr>
+<tr><td>Output</td><td class="r">−12 … +12 dB</td><td>Makeup of the band.</td></tr>
+<tr><td>Compress · Expand</td><td class="r">switch</td><td>Compress above the threshold, or expand downwards below it (cleans tails and noise), limited by the Range.</td></tr>
+<tr><td>Ratio</td><td class="r">1–10:1 (1.5)</td><td>2:1 gentle, 4:1 firm, 10:1 almost a limiter.</td></tr>
+<tr><td>Knee</td><td class="r">0–24 dB (6)</td><td>Soft knee width, shared by all bands.</td></tr>
+<tr><td>Link</td><td class="r">0–100 % (100)</td><td>100 %: left and right get the same compression (stable image).</td></tr></table>
+
+<h2 id="color">14. Colour compressor <span class="mu" style="font-size:10pt">(new in 1.5)</span></h2>
+<div class="fig"><img src="shots/panel-color-en.jpg"><i>Colour compressor: VU of the gain reduction, two rows of knobs, Stereo / M/S and Auto.</i></div>
+<p>A coloured analog-style mastering compressor (vari-mu / VCA hybrid): the <b>ratio grows with the level</b> over the threshold, the knee is soft (8 dB), the release can follow the program, and a <b>Colour</b> knob adds tube and transformer harmonics (level compensated). It is where much of the density of a master comes from, before the limiter.</p>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Threshold</td><td class="r">−40 … 0 dB (−18)</td><td>Level above which it works.</td></tr>
+<tr><td>Ratio</td><td class="r">1.2–10:1 (2)</td><td>Starting ratio; it grows with the level over the threshold.</td></tr>
+<tr><td>Attack</td><td class="r">0.1–100 ms (10)</td><td></td></tr>
+<tr><td>Release</td><td class="r">50–2000 ms (300)</td><td>With Auto it becomes program dependent (two time constants).</td></tr>
+<tr><td>Makeup</td><td class="r">−6 … +12 dB (0)</td><td>Level after the compressor.</td></tr>
+<tr><td>Colour</td><td class="r">0–100 % (30)</td><td>Tube and transformer harmonics, level compensated.</td></tr>
+<tr><td>Mix</td><td class="r">0–100 % (100)</td><td>Parallel compression.</td></tr>
+<tr><td>S/C HPF</td><td class="r">20–300 Hz (90)</td><td>High-pass on the detector: the bass does not drive the compression.</td></tr>
+<tr><td>Stereo · M/S</td><td class="r">switch</td><td>One detector, or Mid and Side detected apart (the Side is compressed less).</td></tr>
+<tr><td>Auto</td><td class="r">LED (on)</td><td>Program-dependent release.</td></tr>
+<tr><td>In</td><td class="r">LED</td><td>On / off.</td></tr></table>
+<div class="tip">For mastering aim at 1–2 dB on the needle in the loud parts, slow attack (10–30 ms), Auto on. The Assistant uses 2:1, attack 20 ms, release 400 ms auto, S/C HPF 100 Hz.</div>
+
+<h2 id="glue">15. Glue (bus compressor)</h2>
+<div class="fig"><img src="shots/panel-glue-en.jpg"><i>Glue: VU of the compression, stepped controls like a console bus compressor.</i></div>
+<p>A console-style bus compressor that "glues" the mix: stepped controls like the hardware, needle VU of the gain reduction (0–20 dB).</p>
+<table><tr><th>Control</th><th>Steps / range</th><th>What it does</th></tr>
+<tr><td>Threshold</td><td class="r">−20 … +20 on the scale (−40 … 0 dB)</td><td>For glue, aim at 1–3 dB of reduction on the loud parts.</td></tr>
+<tr><td>Attack</td><td class="r">0.1 · 0.3 · 1 · 3 · 10 · 30 ms</td><td>30 ms lets the transients through and keeps the punch; 0.1–3 ms catches them.</td></tr>
+<tr><td>Release</td><td class="r">0.1 · 0.3 · 0.6 · 1.2 s · A (auto)</td><td>A = automatic: fast after single hits, slow on dense parts (no pumping).</td></tr>
+<tr><td>Ratio</td><td class="r">1.5 · 2 · 4 · 10 · 20 :1</td><td>2:1 classic glue, 4:1 holds more.</td></tr>
+<tr><td>Makeup</td><td class="r">−6 … +12 dB</td><td>Level after the compressor.</td></tr>
+<tr><td>S/C HPF</td><td class="r">OFF · 60 · 90 · 120 · 150 · 185 Hz</td><td>High-pass on the detector: kick and sub do not make the whole mix pump.</td></tr>
+<tr><td>Mix</td><td class="r">DRY … WET (100 %)</td><td>Parallel compression.</td></tr>
+<tr><td>Oversampling</td><td class="r">Off · 2x · 4x</td><td>Detector and gain at 2 or 4 times the sample rate: cleaner on fast attacks.</td></tr>
+<tr><td>In</td><td class="r">LED</td><td>On / off.</td></tr></table>
+
+<h2 id="trans">16. Transient shaper</h2>
+<div class="fig"><img src="shots/panel-trans-en.jpg"><i>Transient shaper: attack, pump and sustain over the drawn envelope; before/after display of the last 2.5 seconds with the gain line.</i></div>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Attack</td><td class="r">−100 … +100 % (0)</td><td>Above zero: more punch on kick and snare. Below zero: softer hits.</td></tr>
+<tr><td>Pump</td><td class="r">−100 … +100 % (0)</td><td>The part right after the attack: positive = more body and pump, negative = tighter.</td></tr>
+<tr><td>Sustain</td><td class="r">−100 … +100 % (0)</td><td>Above zero: longer tails and more room. Below zero: drier.</td></tr>
+<tr><td>Speed</td><td class="r">0–100 % (50)</td><td>Envelope speed: slow for full mixes, fast for drums.</td></tr>
+<tr><td>Mix</td><td class="r">0–100 % (100)</td><td>Blend between dry and shaped signal.</td></tr>
+<tr><td>Clip</td><td class="r">LED (off)</td><td>Soft clips the output at 0 dBFS, so boosted attacks never go over.</td></tr></table>
+<p>The envelope under the knobs bends with Attack, Pump and Sustain (dashed = unchanged). The display below scrolls while the track plays: <b>grey</b> = before, <b>ice</b> = after, <b>amber</b> = the gain applied (±12 dB scale).</p>
+
+<h2 id="sat">17. Saturation</h2>
+<div class="fig"><img src="shots/panel-sat-en.jpg"><i>Saturation: Drive with the harmonics meter, five styles, filters of the saturated signal, Mix, Output and Focus.</i></div>
+<p>Analog-style saturation in five styles, anti-aliased (no harsh digital artefacts) and level compensated, so you judge the colour and not the volume.</p>
+<table><tr><th>Style</th><th>Character</th></tr>
+<tr><td>A · Tape</td><td>Soft; the highs saturate first.</td></tr>
+<tr><td>E · Console</td><td>Bright, gentle odd harmonics.</td></tr>
+<tr><td>N · Transformer</td><td>The iron saturates the low end.</td></tr>
+<tr><td>T · Tube</td><td>Warm, even harmonics.</td></tr>
+<tr><td>P · Pentode</td><td>Aggressive, dense.</td></tr></table>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Drive</td><td class="r">0–24 dB (3), scale 0–10</td><td>How hard the signal hits the saturation. The needle shows the amount of harmonics.</td></tr>
+<tr><td>Punish</td><td class="r">LED</td><td>+12 dB of extra drive for heavy colour.</td></tr>
+<tr><td>Low cut + Thump</td><td class="r">20 Hz (off) – 1 kHz</td><td>High-pass on the saturated signal only; Thump adds a resonant bump at the cut frequency.</td></tr>
+<tr><td>Tone</td><td class="r">−100 (dark) … +100 (bright)</td><td>Tilt after the saturation.</td></tr>
+<tr><td>High cut + Steep</td><td class="r">1 kHz – 20 kHz (off)</td><td>Low-pass on the saturated signal only; Steep = 24 instead of 12 dB/oct.</td></tr>
+<tr><td>Mix</td><td class="r">0–100 % (100)</td><td>Parallel saturation.</td></tr>
+<tr><td>Output + Auto</td><td class="r">−24 … +6 dB (0), Auto on</td><td>Level after the saturation; Auto = automatic level compensation.</td></tr>
+<tr><td>Focus</td><td class="r">Keep high · Neutral · Keep low</td><td>Keep high: saturates only below the focus frequency. Keep low: only above it. Neutral: everything.</td></tr>
+<tr><td>Focus frequency</td><td class="r">100 Hz – 2 kHz (400)</td><td>Split frequency of the focus.</td></tr></table>
+<div class="tip">On a master, colour is usually subtle: Drive 2–6 dB, Mix 30–60 %. <b>Focus › Keep low</b> saturates only above the focus frequency and leaves the sub and the kick clean — the same idea as the Assistant's saturation guard.</div>
+
+<h2 id="width">18. Stereo</h2>
+<div class="fig"><img src="shots/panel-width-en.jpg"><i>Stereo: input meters and trim, goniometer, Shuffle and Space, Width with Solo side, output; three-band width below.</i></div>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Input Trim</td><td class="r">−12 … +12 dB</td><td>Level into the module; the meters show Mid and Side.</td></tr>
+<tr><td>Image</td><td class="r">goniometer</td><td>Half-circle scope: vertical = mono (M), the L and R marks at 45°, horizontal = out of phase (±S). A wide cloud = wide stereo.</td></tr>
+<tr><td>Shuffle</td><td class="r">40–400 Hz (220)</td><td>Below this frequency the Space control acts ("shuffling").</td></tr>
+<tr><td>Space</td><td class="r">−12 … +12 dB (0)</td><td>Side level below the shuffle frequency: positive = wider, warmer low end; negative = tighter, more mono bass.</td></tr>
+<tr><td>Width</td><td class="r">−6 … +6 dB (0)</td><td>Overall width as Side gain: 0 dB untouched, +6 dB double Side (200 %), −6 dB half Side (50 %). The tooltip shows the %.</td></tr>
+<tr><td>Solo side</td><td class="r">LED</td><td>Listen to the Side only. Monitoring only.</td></tr>
+<tr><td>Output Trim</td><td class="r">−12 … +12 dB</td><td>Level after the module, with Mid/Side meters.</td></tr>
+<tr><td>Low · Mid · High width</td><td class="r">0–200 % (100)</td><td>Width of three bands. Below 100 % on the low band tightens the bass; a little more on the highs opens air and reverbs.</td></tr>
+<tr><td>Low / mid, Mid / high</td><td class="r">60–1000 Hz (250) / 1.5–12 kHz (4 k)</td><td>Crossovers of the three width bands.</td></tr></table>
+<p class="note">The <b>mono bass</b> cut (Side low cut) is in the M/S EQ (chapter 9). Watch the correlation meter: if it goes near or below 0 the master will lose energy in mono.</p>
+
+<h2 id="clip">19. Clipper</h2>
+<div class="fig"><img src="shots/panel-clip-en.jpg"><i>Clipper: Gain, Slope and Output; Sat, Ceiling and 4x/8x; transfer curve; input, GR and output meters with the OVER L/R LEDs.</i></div>
+<p>A mastering clipper just before the limiter: it shaves the sharpest peaks so the limiter works less and the master stays punchy. Clipping runs at 4 or 8 times the sample rate: no aliasing folding back into the audio band.</p>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Gain</td><td class="r">0–18 dB (0)</td><td>Drive into the clipper: the ceiling stays fixed, more gain = more peaks shaved and a louder master.</td></tr>
+<tr><td>Slope</td><td class="r">0 (HARD) – 100 (SOFT) %, 40</td><td>0 % = hard clip (loudest, brightest), 100 % = round curve from 6 dB under the ceiling (warmest). 30–50 % is a good start.</td></tr>
+<tr><td>Output</td><td class="r">−18 … +6 dB (0)</td><td>Level after the clipper.</td></tr>
+<tr><td>Sat</td><td class="r">LED (off)</td><td>On: the positive half-wave saturates earlier, even harmonics like an analog stage. Off: clean clipping.</td></tr>
+<tr><td>Ceiling</td><td class="r">−12 … 0 dBFS (−1)</td><td>Level where the clipping starts.</td></tr>
+<tr><td>4x · 8x</td><td class="r">switch (8x)</td><td>Oversampling.</td></tr></table>
+<p>The <b>Transfer</b> graph shows input against output (the dot is the input peak now). The meters show input peak, gain reduction (0 to −20 dB) and output; the <b>OVER L / R</b> LEDs light when a sample is clipped.</p>
+<div class="tip">Keep the clipper to 1–3 dB of reduction on the peaks: beyond that the distortion becomes audible, especially on the bass. The Assistant uses at most about 3 dB (rap and electronic), 2 dB (neutral), 1 dB (ambient), never on classical.</div>
+
+<h2 id="lim">20. Limiter</h2>
+<div class="fig"><img src="shots/panel-lim-en.jpg"><i>Limiter: Threshold, Ceiling, Release, Auto release, peak detection, character and the history of the gain reduction (last 10 s).</i></div>
+<p>A true peak limiter in maximizer style, always the last stage of the chain (5 ms look-ahead).</p>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Threshold</td><td class="r">−24 … +12 dB (0)</td><td>Like a maximizer: lower the threshold to make the master louder. It is the gain into the limiter, reversed.</td></tr>
+<tr><td>Ceiling</td><td class="r">−6 … 0 dBTP (−1)</td><td>Maximum output level. −1 dBTP is safe for streaming.</td></tr>
+<tr><td>Release</td><td class="r">1–1000 ms (80)</td><td>With Auto release it is the starting point of the automatic release.</td></tr>
+<tr><td>Auto release (ARC)</td><td class="r">on</td><td>Fast on transients, slow on dense passages, so the master does not pump.</td></tr>
+<tr><td>Peak detection</td><td class="r">Sample · TP 4x · TP 8x</td><td>Sample peak (classic brickwall), true peak 4x (as ITU-R BS.1770 and the streaming services measure), true peak 8x (finer).</td></tr>
+<tr><td>Character</td><td class="r">Transparent · Punchy · Smooth</td><td>Transparent: 5 ms look-ahead, clean. Punchy: 1.5 ms, lets more of the attack through. Smooth: 8 ms, the softest on dense and acoustic material.</td></tr></table>
+
+<h2 id="meters">21. Meters and analysis</h2>
+<div class="two"><div class="fig"><img src="shots/meters-en.jpg" style="max-height:150mm"><i>The meters column.</i></div>
+<div>
+<table><tr><th>Meter</th><th>Meaning</th></tr>
+<tr><td>Levels L/R</td><td>Peak and RMS with peak hold.</td></tr>
+<tr><td>True peak</td><td>Maximum true peak in dBTP; click to reset.</td></tr>
+<tr><td>Momentary</td><td>Loudness over 400 ms (EBU R128).</td></tr>
+<tr><td>Short-term</td><td>Loudness over 3 s; the bar under it compares it with the target.</td></tr>
+<tr><td>Integrated</td><td>Integrated loudness of the master (gated).</td></tr>
+<tr><td>Correlation</td><td>−1 … +1: near +1 mono-compatible; near 0 or below, phase problems.</td></tr>
+<tr><td>Analysis</td><td>Before / After (and Ref.): integrated, short-term max, LRA, true peak, PLR, correlation, side/mid.</td></tr>
+<tr><td>Tonal balance</td><td>Five bands (sub, bass, mids, presence, air), before, after and reference.</td></tr>
+<tr><td>Stereo image</td><td>Vectorscope: vertical = mono, horizontal = out of phase.</td></tr></table>
+<p><b>PLR</b> (peak to loudness ratio) is the distance between true peak and integrated loudness: a measure of how much dynamics is left. <b>LRA</b> is the loudness range (EBU R128).</p></div></div>
+
+<h2 id="compare">22. Comparing: MASTER / ORIGINAL and Level match</h2>
+<p>A louder version always sounds "better". To judge the master honestly:</p>
+<ul>
+<li><b>MASTER / ORIGINAL</b> (key <b>B</b>) switches without clicks (10 ms crossfade) and with the same time alignment (the latency of the chain is compensated). In the plug-in, the host bypass does the same.</li>
+<li><b>Level match</b> turns the master down to the loudness of the original: you compare the sound, not the volume. It is for listening only; the export is not affected.</li>
+</ul>
+
+<h2 id="assistant">23. The Assistant in detail</h2>
+<p>The Assistant runs the same chain you see, on the whole track, many times, measuring the result at each step. Every stage writes a <b>note</b>. These are the stages of version 1.5, in order.</p>
+<h3>0 · Genre</h3>
+<p>Choose a profile, or leave <b>Recognize</b>: the <b>YAMNet</b> neural network (Google, 521 classes of sounds) estimates the genre and the voice (speech, singing, rap). If someone raps, Rap wins even on an electronic beat. If no genre is clear, or the model is missing, the genre is estimated from dynamics, sub-bass and voice. The <i>Recognized</i> column shows genres, voice and the main sounds as soon as a track is opened.</p>
+<table><tr><th>Profile</th><th>Target</th><th>Mono bass below</th><th>Glue / Colour (dB on loud parts)</th><th>Clipper max</th><th>Multiband</th></tr>
+<tr><td>Neutral</td><td class="r">−14 LUFS</td><td class="r">120 Hz</td><td class="r">1.5 / 1.5</td><td class="r">2 dB</td><td>yes, gentle</td></tr>
+<tr><td>Rap / Hip hop</td><td class="r">−9 LUFS</td><td class="r">150 Hz</td><td class="r">2 / 1.5</td><td class="r">3 dB</td><td>no</td></tr>
+<tr><td>Electronic</td><td class="r">−8 LUFS</td><td class="r">140 Hz</td><td class="r">2 / 1.5</td><td class="r">3 dB</td><td>no</td></tr>
+<tr><td>Experimental ambient</td><td class="r">−16 LUFS</td><td class="r">80 Hz</td><td class="r">1 / 1</td><td class="r">1 dB</td><td>no</td></tr>
+<tr><td>Classical</td><td class="r">−18 LUFS</td><td class="r">off</td><td class="r">off / off</td><td class="r">off</td><td>no</td></tr></table>
+<p class="mu">The target of the profile is used when Target is <i>From genre</i>; otherwise the target you choose wins.</p>
+<h3>1 · Chain order and gain staging</h3>
+<p>With the default order, the chain is arranged like an analog mastering chain (chapter 6). If Input gain is 0, it is set so that the chain works at about −18 LUFS.</p>
+<h3>2 · EQ: cuts on the clean EQ</h3>
+<p>The tonal balance of the track is compared with that of the genre (or of the reference). Only deviations beyond the profile threshold are corrected, by half, within the profile maximum: sub-bass (90 Hz shelf), bass (250 Hz), presence (3.5 kHz), air (10 kHz shelf). With a voice (rap, pop) the EQ never takes the S away: air never below −1 dB, presence never below −1.5 dB. The high-pass is set by the profile.</p>
+<h3>3 · De-esser, only on excessive sibilants</h3>
+<p>Sibilants are measured on the Mid in the loud parts. In the rap masters measured for 1.5 they stick out 11–14.5 dB: that is the sound of the genre. The de-esser is switched on only beyond 15 dB, in Full mix mode with gentle settings (sensitivity 40 %, amount 35 %).</p>
+<h3>4 · Glue and Colour compressor: density</h3>
+<p>The Glue threshold is searched so that it reduces about 1.5–2 dB on the loud parts (ratio 4:1 and S/C HPF 110–120 Hz for rap and electronic, auto release). Then the Colour compressor adds about 2 more slow dB (2:1, tube colour 20 % for rap/electronic, 12 % otherwise). As in an analog chain, the density comes from here, not from the limiter.</p>
+<h3>5 · Multiband, only when needed</h3>
+<p>For rap, electronic and ambient the multiband stays off: Glue and Colour hold the mix and the bass stays clean. For the Neutral profile it works only on the band peaks (97th percentile), with a ratio chosen from the dynamics of the track (PLR) and slow times, so the low band does not follow the cycle of an 808.</p>
+<h3>6 · Stereo and M/S</h3>
+<p>Mono bass below the frequency of the profile. Width towards the reference, or prudent corrections (almost-mono tracks are left alone; very wide or poorly mono-compatible ones are narrowed to 85 %). With a voice, the presence boost moves to the Mid only (3 kHz); if the highs of the Side are narrower than the mix, a little air is added on the Side (10 kHz shelf).</p>
+<h3>7 · Loudness, clipper and limiter</h3>
+<p>The gain into the limiter is corrected until the track reaches the target. If the limiter would work more than its budget (4 dB rap/electronic, 3 neutral, 1 ambient, 0.5 classical), the oversampled clipper takes the sharpest peaks in steps of 0.5–1 dB, up to the profile maximum (about 3 dB at most), then the level is set again. If the limiter still works hard, a note suggests a cleaner target.</p>
+<h3>8 · Tonal check</h3>
+<p>The whole chain moves the tonal balance a little: the result is measured again and the EQ refined (at most twice).</p>
+<h3>9 · Machine-learning optimizer</h3>
+<p>An optimizer (CMA-ES) adjusts the modules together towards the master "expected" for this mix, learned from real masters — including Italian rap — and mix/master pairs. It keeps the loudness range above a share of the original. The notes tell how many chains it tried and which controls it moved most. If the model is missing or has no data for the genre, this stage is skipped.</p>
+<h3>10 · Boosts on the Passive EQ</h3>
+<p>Every boost of the clean EQ (low shelf, low-mid, high-mid, high shelf) is moved to the Passive EQ, on the nearest step, with the same energy in that region: broad curves and a touch of colour. Cuts stay on the clean EQ.</p>
+<h3>11 · Saturation guard and 12 · Voice protection</h3>
+<p>See chapter 24. Then the final render, and the closing notes (target reached or not, PLR, limiter gain and ceiling).</p>
+<h3>Reading the notes</h3>
+<table><tr><th>Note (examples)</th><th>Meaning</th></tr>
+<tr><td>Genre recognized: Rap / Hip hop (YAMNet model, 31 %).</td><td>Genre and confidence of the model.</td></tr>
+<tr><td>Gain staging: input +4 dB…</td><td>Input gain set for −18 LUFS.</td></tr>
+<tr><td>EQ −1.5 dB: bass (250 Hz)</td><td>A correction of the clean EQ.</td></tr>
+<tr><td>Glue 4.0:1, threshold −21.5 dB…</td><td>Bus compression chosen.</td></tr>
+<tr><td>Clipper at −2.4 dBFS before the limiter…</td><td>How many dB the clipper takes.</td></tr>
+<tr><td>Boosts on the passive EQ…</td><td>Where the boosts went.</td></tr>
+<tr><td>Saturation guard: …</td><td>Clipper, passive low boost, multiband or loudness eased to keep the low end clean.</td></tr>
+<tr><td>Voice protection: …</td><td>Loudness reduced so the voice does not drop.</td></tr>
+<tr><td>Target −9.0 LUFS not reached…</td><td>Shown in amber: the chain chose quality over loudness.</td></tr></table>
+<div class="note">The Assistant is a starting point, not a verdict. Its genre profiles are starting values to be refined by ear. Always listen, compare with Level match, and fine-tune.</div>
+
+<h2 id="voice">24. Voice protection and saturation guard</h2>
+<h3>Voice protection</h3>
+<p>A rule of mastering engineers: <b>the voice must never drop when the beat comes in</b>. When the limiter (or a bus compressor) is pushed too hard, every kick and snare pulls the whole mix down, and the voice with it — the verse sounds smaller exactly where it should hit.</p>
+<ol>
+<li>The voice is isolated with <b>HTDemucs</b> (a neural network for source separation, Meta, MIT licence), in parallel with the other stages. It tells where the voice is alone and where the beat plays with it. Without the model, the parts are estimated from the frequency bands.</li>
+<li>Around the first "voice alone → beat" passage, the Assistant measures how much the voice drops in the master compared with the chain without dynamics.</li>
+<li>If it drops more than <b>0.7 dB</b>: first the Glue is eased (threshold raised in 3 dB steps, same loudness); then the highest gain into the limiter that keeps the voice steady is searched by bisection.</li>
+<li>The new loudness is the one the voice can bear — never louder than the target. The note says how much the voice dropped before and after.</li>
+</ol>
+<h3>Saturation guard (new in 1.5)</h3>
+<p>Clipper, limiter and compression add distortion, and the low end shows it first (a dirty, flabby 808). The guard compares the master with the mix itself (the measure ignores any linear EQ, so it sees only what the chain adds) and measures the distortion in the bass and low-mids. Beyond −13 dB (bass) or −11 dB (low-mids) it tries, in order: easing the clipper (1 dB steps), reducing a passive low boost above 2 dB, switching the multiband off, and finally lowering the loudness (0.5 dB steps, at most 4 dB). Every step must really clean the low end, otherwise it is undone and the next remedy is tried. <i>A clean low end matters more than the last dB.</i></p>
+
+<h2 id="ref">25. Reference track</h2>
+<ul>
+<li>In the Assistant panel, <b>Reference › Choose…</b> loads a finished master you like (✕ removes it).</li>
+<li>The Assistant then uses the <b>tonal balance</b> of the reference instead of the genre's, and moves the <b>width</b> towards it (within 70–140 %).</li>
+<li><b>loudness too</b>: also matches the integrated loudness of the reference.</li>
+<li>The reference appears in the Analysis table (Ref.) and in the Tonal balance.</li>
+</ul>
+
+<h2 id="presets">26. Presets</h2>
+<div class="two"><div class="fig"><img src="shots/presetmenu-en.jpg" style="max-height:110mm"><i>The Presets menu.</i></div>
+<div><p><b>Presets</b> (next to the chain) opens:</p>
+<ul><li><b>Default (flat)</b>: every parameter at its default.</li>
+<li><b>Feliciano Chiriaco</b>: the best presets by genre (Italian rap clean, Trap 808 loud, Boom bap warm, Club EDM, French touch, Wide ambient, Classical transparent). In 1.5 every factory preset follows the new philosophy: loudness from Glue and Colour compressor, boosts on the passive EQ, multiband off on rap and electronic, no de-esser unless the material needs it.</li>
+<li>All presets divided by genre: Rap / Hip hop, Pop, Rock / Metal, Electronic, Ambient / Experimental, Acoustic / Jazz / Classical, Lo-fi / Chill, Podcast / Voice. Each shows its target in LUFS.</li>
+<li><b>My presets</b>: save the current settings with a name (Save); × deletes one. Your presets are shared by the app and the plug-in.</li></ul>
+<p>Presets are measured starting points: small EQ moves, gentle compression, a limiter working a few dB. The limiter gain depends on the track: adjust the Threshold by ear, or run the Assistant after choosing the preset.</p></div></div>
+
+<h2 id="export">27. Export (app)</h2>
+<table><tr><th>Option</th><th>Choices</th></tr>
+<tr><td>Format</td><td>WAV 24 bit, WAV 16 bit (CD), WAV 32 bit float</td></tr>
+<tr><td>Sample rate</td><td>Same rate, 44.1, 48, 88.2, 96 kHz (high-quality sinc resampling)</td></tr>
+<tr><td>Dither (16 and 24 bit)</td><td>TPDF dither, noise-shaped dither, no dither</td></tr></table>
+<p>Press <b>Export…</b> and choose the file. The export always uses the master chain: the monitoring functions (Solo, Listen, Level match, ORIGINAL) never end up in the file. Settings and the last parameters are saved in <code>settings.json</code>, in the same folder as <code>account.json</code> (chapter 2).</p>
+<div class="tip">For streaming: 24 bit, same rate, TPDF dither, ceiling −1 dBTP. For CD: 16 bit 44.1 kHz with dither.</div>
+
+<h2 id="daw">28. The plug-in in the DAW and REAPER tips</h2>
+<ul>
+<li>The plug-in has the same chain and interface as the app; transport and export disappear (the DAW does them). On Linux, for now, the plug-in shows only the controls of the DAW (chapter 2).</li>
+<li><b>Listen / Stop</b> records what the DAW plays (blocks with signal only, at most 120 s); then the Assistant, the spectrogram and the analysis work on that recording. <b>Open</b> a file is the alternative.</li>
+<li>All parameters can be automated; changes made by the Assistant or the interface reach the host (automation, undo). The DAW project saves parameters and interface settings.</li>
+<li>Latency: a few ms (the limiter's look-ahead), declared to the host and compensated.</li>
+</ul>
+<h3>REAPER</h3>
+<ul>
+<li>Use the <b>VST3</b> version: in REAPER the button <b>From REAPER</b> appears in the top bar. It loads the audio file of the <b>selected item</b> (or of the first item on the track where PRECISION is) straight from REAPER — no need to press Listen and play.</li>
+<li>Dragging an item from the REAPER timeline onto a plug-in window does not work in any plug-in (REAPER moves it internally): use From REAPER instead.</li>
+<li>If the button says to select an item: select it in the arrange view (or put PRECISION on the track with the audio) and press again.</li>
+<li>Put PRECISION on the <b>master track</b> FX chain to master the whole mix, then <i>File › Render</i> the master.</li>
+</ul>
+
+<h3>Ableton Live and Push (and other controllers)</h3>
+<p>A DAW shows on a controller only a limited number of plug-in parameters (Ableton at most 128; PRECISION has more than 170). For this PRECISION has <b>controller pages</b>: one parameter <b>Controller page</b> chooses the module (Input, EQ Low, EQ Low-mid, … Dynamics, De-esser, Saturation, Clipper, Glue, Passive EQ, Color, Limiter: 29 pages) and eight more parameters follow it. On each page the eight knobs control the parameters of that module, with their real names and values; when you change page the names change too.</p>
+<ol>
+<li>In Ableton Live click the triangle in the title bar of the PRECISION device, then <b>Configure</b>.</li>
+<li>In the PRECISION window press the format button in the top bar (for example <b>VST3</b>): the <b>Controller</b> window opens. Press <b>Map to controller</b>: the page selector and the eight knobs appear in the device and on Push.</li>
+<li>Press <b>Configure</b> again. To have them every time: right-click the device title › <b>Save as Default Preset</b>.</li>
+</ol>
+<p>Choose the page from Push (first knob) or from the Controller window: the eight knobs then move the parameters of that module, and the interface follows. In other DAWs (Logic, REAPER, Bitwig…) the same parameters can be assigned to any MIDI controller with the DAW's own learn function. The page is saved with the project.</p>
+
+<h2 id="keys">29. Keyboard and mouse</h2>
+<table><tr><th>Key / gesture</th><th>Action</th></tr>
+<tr><td>Space</td><td>Play / pause (app)</td></tr>
+<tr><td>B</td><td>MASTER / ORIGINAL</td></tr>
+<tr><td>1 … 6</td><td>Display views</td></tr>
+<tr><td>Wheel / Shift + wheel</td><td>Zoom / scroll in time on the display; on a knob: change value</td></tr>
+<tr><td>Double click</td><td>Display: whole track. Knob: default value. EQ point: reset.</td></tr>
+<tr><td>Shift + drag</td><td>Fine adjustment of a knob</td></tr>
+<tr><td>Drag a tile</td><td>Move a module in the chain</td></tr></table>
+
+<h2 id="faq">30. FAQ</h2>
+<h4>The Assistant did not reach my target.</h4>
+<p>It is on purpose: when the voice would drop, the low end would get dirty, or the limiter would work too hard, PRECISION prefers a cleaner master and tells you in the notes. You can still lower the limiter Threshold by hand.</p>
+<h4>Why is the multiband off after the Assistant?</h4>
+<p>For rap, electronic and ambient, Glue and Colour compressor hold the mix and the bass stays clean; a multiband on these genres tends to make the low end follow the kick. Switch it on yourself if a band really needs control.</p>
+<h4>Why is there a Passive EQ in my chain I did not add?</h4>
+<p>The Assistant puts every boost there (broad curves, a touch of colour) and keeps the cuts on the clean EQ.</p>
+<h4>Does Solo / Listen / Level match change the export?</h4>
+<p>No. They are monitoring functions only.</p>
+<h4>The plug-in does not appear in my DAW.</h4>
+<p>Rescan the plug-ins. For Logic, check that the AU passes validation in the Plug-in Manager. The package is not notarized: if macOS blocked the installer, open it with right-click › Open. On Windows the plug-in is in C:\Program Files\Common Files\VST3, on Linux in ~/.vst3 (run <code>./install.sh</code>).</p>
+<h4>The plug-in is silent / passes audio untouched.</h4>
+<p>Enter your email in the plug-in window (or in the app; on Linux in the app, which shares it with the plug-in): without it the plug-in is in bypass.</p>
+<h4>"no audio" in the app.</h4>
+<p>No audio output is available: analysis and export work, listening does not. Click the audio pill and choose another output, or check the output device of the system (macOS, Windows or Linux).</p>
+<h4>How do I choose the audio interface, or the ASIO driver on Windows?</h4>
+<p>Click the audio pill at the top right: Audio output opens (chapter 5). On Windows choose the Driver first (for example ASIO), then the Device.</p>
+<h4>Which files can I open?</h4>
+<p>On the Mac: WAV (16/24/32 bit, float), AIFF, MP3, M4A/AAC, FLAC, ALAC and CAF. On Windows and Linux: WAV, AIFF, MP3 and FLAC (convert M4A/AAC and CAF to WAV or FLAC first).</p>
+<h4>Is there a Windows or Linux version?</h4>
+<p>Yes, in Beta: since 1.5 PRECISION is also available for Windows 10 / 11 (app and VST3 plug-in with the full window) and Linux (app and VST3 plug-in with the DAW controls). See chapter 2.</p>
+
+<h2 id="credits">31. Credits and licences</h2>
+<p><b>FCP PRECISION</b> © 2026 Feliciano Chiriaco — Feliciano Chiriaco Plugins (felicianochiriaco.it). Free and open source software under the <b>GNU Affero General Public License v3 (AGPL-3.0-only)</b>: you may use it for commercial releases, study it, modify it and share it under the same licence. The source code can be downloaded from About. Names and marks are not licensed.</p>
+<table><tr><th>Component</th><th>Licence</th><th>Use in PRECISION</th></tr>
+<tr><td>YAMNet (Google)</td><td>Apache 2.0</td><td>Recognition of genre, voice and sounds (521 AudioSet classes). Weights converted; inference written from scratch in C++.</td></tr>
+<tr><td>HTDemucs v4 "htdemucs_ft" (Meta)</td><td>MIT</td><td>Voice separation for the voice protection. Weights unchanged (float16); inference rewritten in C++.</td></tr>
+<tr><td>VST3 SDK (Steinberg)</td><td>MIT</td><td>VST3 plug-in format.</td></tr>
+<tr><td>Eigen</td><td>MPL 2.0</td><td>Matrix maths of the voice separation on Windows and Linux.</td></tr>
+<tr><td>miniaudio (David Reid)</td><td>Public domain / MIT-0</td><td>Audio output of the app and MP3 / FLAC reading on Windows and Linux.</td></tr>
+<tr><td>WebView2 SDK (Microsoft)</td><td>BSD-3</td><td>Plug-in window on Windows.</td></tr>
+<tr><td>ASIO SDK (Steinberg)</td><td>GPLv3 (alternatively the Steinberg license)</td><td>ASIO output of the app on Windows. ASIO is a trademark and software of Steinberg Media Technologies GmbH.</td></tr></table>
+<p>The licence texts are in <code>LICENSE.txt</code>, <code>models/NOTICE.txt</code>, <code>models/LICENSE-APACHE-2.0.txt</code>, <code>models/LICENSE-MIT-demucs.txt</code> and inside the plug-in bundles (<code>Contents/Resources</code>). Loudness measurement follows EBU R128 / ITU-R BS.1770.</p>
+<p class="mu" style="margin-top:20px">Support PRECISION with a donation to MID SIDE APS (suggested 10 €). Updates, manuals and video tutorials: FCP Factory and felicianochiriaco.it.</p>
+</body></html>

@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FCP PRECISION 1.6.0 · Quick guide</title>
+<link rel="stylesheet" href="manuale.css">
+<style>/*CSS*/</style>
+<body>
+<section class="cover">
+<!--LOGO-->
+<div class="t">Quick guide</div>
+<div class="s">From installation to your first master in nine steps: app, plug-in in your DAW, multichannel and PRECISION Suite</div>
+<span class="v">VERSION 1.6.0 · QUICK GUIDE</span>
+<div class="f">© 2026 Feliciano Chiriaco Plugins · felicianochiriaco.it · free and open-source software (GNU AGPL-3.0-only)<br>All the details are in the full manual (FCP-PRECISION-Manual-EN.pdf).</div>
+</section>
+
+<h2 id="g1">1. Install</h2>
+<p>Download PRECISION from FCP Factory (<b>Download</b> button) or from its page on felicianochiriaco.it.</p>
+<ul>
+<li><b>Mac</b> (macOS 11 or later): open <code>FCP-PRECISION-1.6.0-AppleSilicon.pkg</code> or <code>-Intel.pkg</code>. If macOS blocks it: right-click › <b>Open</b>. It installs the app, the Audio Unit, the VST3, the PRECISION Suite plug-ins, the voice model and FCP Factory.</li>
+<li><b>Windows 10 / 11</b> (Beta): <code>FCP-PRECISION-1.6.0-win-setup.exe</code>; if "Windows protected your PC" appears: <b>More info › Run anyway</b>.</li>
+<li><b>Linux</b> (Beta): extract <code>FCP-PRECISION-1.6.0-linux-x64.tar.gz</code> and run <code>./install.sh</code>.</li>
+</ul>
+<div class="fig small"><img src="shots/factory-precision.png"><i>PRECISION in FCP Factory.</i></div>
+
+<h2 id="g2">2. Enter your email</h2>
+<div class="two"><div class="fig"><img src="shots/email-en.jpg"><i>The email window at first launch.</i></div>
+<div><p>At first launch PRECISION asks for an email: without it the app does not process audio and the plug-in stays in bypass. You enter it once for the app and all plug-ins.</p>
+<p>Then the in-window guide opens (nine steps); reopen it with the <b>?</b> button.</p>
+<p>PRECISION is free and complete. If it helps you, you can support it with a donation (suggested €10, €30 for all FCP software).</p></div></div>
+
+<h2 id="g3" class="pb">3. Open a track</h2>
+<p>Press <b>Open track…</b> or drag the file into the window. On the Mac: WAV, AIFF, MP3, M4A/AAC, FLAC, ALAC, CAF; on Windows and Linux: WAV, AIFF, MP3, FLAC. Use WAV for multichannel files.</p>
+<div class="fig"><img src="shots/header-en.jpg"><i>The top bar: track, transport, MASTER / ORIGINAL, Level match, audio output, language, guide, theme and Export.</i></div>
+<p>The display shows the track; choose the view with the buttons at the top or with <b>1–6</b>. Every channel has its own lane.</p>
+
+<h2 id="g4">4. Analyse and master</h2>
+<ol>
+<li>Click the <b>Assistant</b> tile (the first in the chain).</li>
+<li>Leave the genre on <b>Recognize</b>, or choose it.</li>
+<li>Choose the <b>Target</b> (for example Streaming −14 LUFS) and the <b>True peak ceiling</b> (−1.0 dBTP is safe).</li>
+<li>If you like, choose a <b>Reference</b> track.</li>
+<li>Press <b>✦ Analyse and master</b> and wait for the percentage to reach the end.</li>
+</ol>
+<div class="fig"><img src="shots/panel-assist-en.jpg"><i>The Assistant panel with the recognised genre and the notes.</i></div>
+<p>The <b>notes</b> explain every choice. If the target is not reached, that is on purpose: PRECISION protects the voice and keeps the lows clean.</p>
+
+<h2 id="g5" class="pb">5. Listen and compare</h2>
+<ul>
+<li><b>Space</b>: play / pause.</li>
+<li><b>B</b>: MASTER / ORIGINAL, click-free.</li>
+<li><b>Level match</b>: turns the master down to the loudness of the original, so you compare the sound, not the volume.</li>
+</ul>
+<div class="fig small"><img src="shots/window-en.jpg"><i>The window after the Assistant: on the right LEVELS, true peak, loudness, before/after analysis and tonal balance.</i></div>
+
+<h2 id="g6">6. Refine the modules</h2>
+<p>Click a tile in the chain to open its hardware panel. Drag the knobs (Shift = fine), double-click = default value, double-click the number = type a value. Rest the mouse on a control for help.</p>
+<ul>
+<li>Tile <b>LED</b>: switches the module on and off.</li>
+<li><b>Drag</b> a tile to change the order.</li>
+<li><b>+ Module</b>: adds De-esser, Transient, Saturation, Clipper, Glue, Passive EQ or Colour comp, up to three instances each; × removes it.</li>
+<li><b>Presets</b>: starting points by genre and your own presets.</li>
+</ul>
+<div class="fig"><img src="shots/chain-en.jpg"><i>The module chain with Presets, + Module and Reset.</i></div>
+<div class="fig small"><img src="shots/panel-peq-en.jpg"><i>A panel: the five-section Passive EQ.</i></div>
+
+<h2 id="g7" class="pb">7. Export</h2>
+<p>In the right column choose format (WAV 24 bit, 16 bit CD, 32 bit float), sample rate and dither, then press <b>Export…</b> and choose where to save. Monitoring functions (Level match, Solo, ORIGINAL) never end up in the file. A multichannel track comes out with all its channels.</p>
+<div class="tip">Streaming: 24 bit, same rate, TPDF dither, −1 dBTP ceiling. CD: 16 bit at 44.1 kHz with dither.</div>
+
+<h2 id="g8">8. In your DAW</h2>
+<ol>
+<li>Insert <b>FCP PRECISION</b> (AU or VST3) as the last effect on the master bus.</li>
+<li>Press <b>Listen</b> and play 20–30 seconds of the loudest part (in REAPER you can use <b>From REAPER</b>).</li>
+<li>Press <b>✦ Analyse and master</b>: the settings reach the DAW as automation.</li>
+<li>Export the master with the DAW's render / bounce.</li>
+</ol>
+<div class="fig"><img src="shots/plugin-large-en.jpg"><i>The plug-in in the DAW: Listen instead of the transport, the bus format instead of the audio output.</i></div>
+<p>The latency (459 samples at 48 kHz) is compensated by the DAW. For Ableton Push and other controllers: click the format pill › <b>Map to controller</b>.</p>
+
+<h2 id="g9" class="pb">9. Multichannel and PRECISION Suite</h2>
+<p><b>Multichannel</b>: PRECISION masters mono, stereo, quad, 5.1, 7.1 and 7.1.4. Each pair has its own chain, the centre works in mono, the LFE gets trim and limiter only by default, and one true peak limiter is linked across all channels. Under the display: the <b>All channels / Front L/R / single channel</b> selector, the format and <b>Channel trims</b>.</p>
+<div class="fig"><img src="shots/window-51-en.jpg"><i>A 5.1 track: six lanes, six LEVELS bars and the multichannel note.</i></div>
+<p>In the DAW: in REAPER set 2, 4, 6, 8 or 12 channels on the track; in Logic choose the track's surround format (for example 5.1 → 5.1); Ableton Live uses mono and stereo.</p>
+<p><b>PRECISION Suite</b>: every module is also a separate plug-in (PRECISION Input, M/S EQ, Equalizer, Passive EQ, De-esser, Dynamics, Colour Compressor, Transient, Saturator, Stereo, Clipper, Glue Compressor, Limiter), plus PRECISION Meter and the viewers (Spectrum, Spectrogram, Sonogram, Waveform, Loudness, Stereo Scope), in AU and VST3 and in every channel format up to 7.1.4. They are included in the PRECISION packages for Mac and Windows; on Linux there are the 13 modules.</p>
+<p class="mu" style="margin-top:16px">Full manual, video tutorials and updates: FCP Factory and felicianochiriaco.it.</p>
+</body></html>

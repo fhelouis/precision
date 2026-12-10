@@ -1,0 +1,38 @@
+/* FCP PRECISION Suite · edizioni del plugin (edition.js, docs/beta/SUITE.md). Classi su <html>: edition, ed-module /
+   ed-meter / ed-viewer, ed-<chiave>, edui-<vista o pannello>. La madre non ha nessuna di queste classi. */
+
+/* niente assistente, file, trasporto, export, uscita audio, guida, catena */
+html.edition #btnLearn, html.edition #btnHost, html.edition #btnOpen, html.edition .transport, html.edition #pDev,
+html.edition #btnExport, html.edition #btnHelp, html.edition #chain, html.edition .edhide, html.edition .edoff { display: none !important }
+html.edition .dstatus .hint { display: none }
+/* i trim dei canali (mcTrim1-12) sono parametri dell'Input: nelle altre edizioni l'host non li vede */
+html.edition:not(.ed-input) #chTrimBtn { display: none !important }
+
+/* nome dell'edizione sotto la scritta PRECISION, a tratto pieno come la riga di famiglia */
+html.edition .brand .pword .edname { font: 700 14px/1 var(--title, var(--font)); letter-spacing: .16em; text-transform: uppercase; color: var(--amber); white-space: nowrap }
+/* la madre sotto i 1240 px mostra solo il simbolo; nell'edizione l'intestazione e' quasi vuota e il nome deve restare */
+html.edition .brand .pword { gap: 4px; display: flex !important }
+html.edition header { gap: 14px }
+
+/* interruttore In per i moduli senza LED sul pannello (EQ, M/S EQ, Limiter) */
+.edpower { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--line2);
+  background: var(--panel2); color: var(--dim); font: 700 11px var(--font); letter-spacing: .12em; cursor: pointer; flex: none }
+.edpower i { width: 8px; height: 8px; border-radius: 50%; background: #3a3f44; box-shadow: inset 0 1px 1px rgba(0,0,0,.5) }
+.edpower.on { color: var(--text) }
+.edpower.on i { background: var(--amber); box-shadow: 0 0 6px var(--amber) }
+
+/* Meter e viste: il display prende tutta l'altezza, niente pannello dei moduli */
+html.ed-meter #panel, html.ed-viewer #panel { display: none }
+html.ed-meter .display, html.ed-viewer .display { min-height: 200px }
+html.ed-meter #views, html.ed-viewer #views { display: none }
+/* nei moduli il display e' piu' basso del pannello, ma mai meno di 120 px */
+html.ed-module .display { min-height: 120px }
+
+/* 09/12/2026: targa col nome del plugin, al centro della barra in alto, incisa come le targhette dei moduli */
+.edplate { margin: 0 auto; flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 8px 26px 7px; border-radius: 6px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.34), rgba(0,0,0,.18)); box-shadow: inset 0 1px 2px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.14) }
+.edplate b { font: 700 24px/1 var(--title, var(--font)); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-shadow: 0 0 10px rgba(232,169,53,.35) }
+.edplate small { font: 700 8px/1 var(--title, var(--font)); letter-spacing: .32em; color: var(--hw-engrave-dim, var(--faint)) }
+@media (max-width: 1000px) { .edplate b { font-size: 18px; letter-spacing: .1em } .edplate { padding: 6px 16px 6px } }

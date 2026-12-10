@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>FCP PRECISION</title>
+<link rel="stylesheet" href="style.css">
+<!-- 1.6 beta: sistema grafico hardware (per ora solo il pannello Input) -->
+<link rel="stylesheet" href="hw.css">
+<link rel="stylesheet" href="input.css">
+<link rel="stylesheet" href="channels.css">
+<link rel="stylesheet" href="edition.css">
+</head>
+<body class="dark">
+<header>
+  <div class="brand" id="brand" title="About PRECISION and license">
+    <!-- logo nello stile dei plugin FCP: simbolo, scritta a tratto arrotondato, riga di famiglia (brand kit 1.5) -->
+    <img class="logo" src="logo.svg" alt="">
+    <div class="pword nolang"><svg viewBox="0 0 968 160" aria-label="PRECISION"><g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 148V12H58A34 34 0 0 1 58 80H12"/><path d="M132 148V12H178A34 34 0 0 1 178 80H132M166 80L210 148"/><path d="M326 12H250V148H326M250 80H314"/><path d="M473.7 27.9A68 68 0 1 0 473.7 132.1"/><path d="M510 12V148"/><path d="M611.5 26A34 34 0 1 0 584 80A34 34 0 1 1 556.5 134"/><path d="M656 12V148"/><circle cx="760" cy="80" r="68"/><path d="M866 148V12L956 148V12"/></g></svg><small>Feliciano Chiriaco Plugins</small></div>
+  </div>
+  <button class="learn" id="btnLearn" title="Record the track while the DAW plays it: the assistant analyses this recording"><i></i><span id="learnTxt">Listen</span></button>
+  <button class="learn host" id="btnHost" hidden title="From REAPER — Loads the audio file of the selected item (or of the first item on this track) straight from REAPER, without dragging"><i></i><span>From REAPER</span></button>
+  <button class="file" id="btnOpen" title="Open a track: WAV, AIFF, MP3, M4A, FLAC or CAF (or drop it on the window)">
+    <span class="ico">⏏</span><span id="fileName">Open track…</span><small id="fileInfo"></small>
+  </button>
+  <div class="transport">
+    <button class="tbtn" id="btnStart" title="Go to start">⏮</button>
+    <button class="tbtn play" id="btnPlay" title="Play / pause (space)" disabled>▶</button>
+    <div class="clock"><b id="time">00:00.000</b><small id="dur">/ 00:00.000</small></div>
+    <div class="seg ab" id="ab" title="Compare (B key)">
+      <button data-v="master" class="sel">MASTER</button><button data-v="orig">ORIGINAL</button>
+    </div>
+    <label class="swl" title="Turns the master down to the loudness of the original: you compare the sound, not the volume">
+      <span class="sw"><input type="checkbox" id="match"><span></span></span><span>Level match <output id="matchVal"></output></span></label>
+  </div>
+  <div class="hright">
+    <span class="pill" id="pBusy" hidden></span>
+    <button class="pill" id="pDev" title="Audio output">audio…</button>
+    <select id="lang" class="lang" title="Language"><option value="en">EN</option><option value="it">IT</option></select>
+    <button class="tbtn" id="btnHelp" title="Quick guide">?</button>
+    <button class="tbtn" id="btnTheme" title="Light / dark theme">◐</button>
+    <button class="primary" id="btnExport" disabled>Export…</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main>
+    <section class="display">
+      <div class="dbar">
+        <nav class="views" id="views">
+          <button data-view="spectrogram" class="sel">Spectrogram</button>
+          <button data-view="waveform">Waveform</button>
+          <button data-view="sonogram">Sonogram</button>
+          <button data-view="spectrum">Spectrum</button>
+          <button data-view="loudness">Loudness</button>
+          <button data-view="stereo">Stereo</button>
+        </nav>
+        <div class="dtools">
+          <div class="seg small" id="source" title="Which signal to show">
+            <button data-s="pre">Before</button><button data-s="post" class="sel">After</button><button data-s="split">Both</button>
+          </div>
+          <label class="slider" id="blendBox" title="Waveform over the spectrogram">Wave <input type="range" id="blend" min="0" max="100" value="35"></label>
+          <label class="slider" id="floorBox" title="Dynamic range of the colours (dB)">Range <input type="range" id="floor" min="60" max="140" value="100"><output id="floorV">100 dB</output></label>
+          <button class="tbtn small" id="btnZoomOut" title="Show the whole track (double click on the display)">⤢</button>
+        </div>
+      </div>
+      <div class="dcanvas" id="dcanvas">
+        <canvas id="display"></canvas>
+        <div class="dempty" id="displayEmpty">
+          <div class="dz"><b id="dzTitle">Drop a track here</b><span id="dzSub">WAV, AIFF, MP3, M4A, FLAC · or</span><button id="btnOpen2">Open track…</button></div>
+        </div>
+      </div>
+      <div class="dstatus"><span id="readout"></span><span class="hint">wheel: zoom in time · Shift + wheel: scroll · click: position · double click: all</span></div>
+    </section>
+
+    <section class="chain" id="chain">
+      <div class="chainmods" id="chainMods"></div>
+      <div class="chainr">
+        <button class="ghost small preset" id="btnPreset" title="Presets — Ready-made starting points by Feliciano Chiriaco, divided by genre, and your own saved presets">Presets</button>
+        <button class="ghost small" id="btnAddMod" title="Add a module to the chain (de-esser, transient shaper, saturation, clipper, passive EQ, colour compressor; up to three of each). Drag the modules to change their order.">+ Module</button>
+        <button class="ghost small" id="btnReset" title="Set every parameter back to its default">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel">
+      <!-- Assistant -->
+      <div class="pmod" data-pmod="assist">
+        <div class="acol">
+          <h3>Genre <span class="opt">mastering profile</span></h3>
+          <div class="chips" id="styles">
+            <button data-style="auto" class="sel">Recognize<small id="styleDetected">automatic</small></button>
+            <button data-style="rap">Rap / Hip hop</button>
+            <button data-style="electronic">Electronic</button>
+            <button data-style="ambient">Experimental ambient</button>
+            <button data-style="classical">Classical</button>
+            <button data-style="neutral">Neutral</button>
+          </div>
+          <h3>Target</h3>
+          <div class="chips" id="targets">
+            <button data-t="style" class="sel">From genre<small id="styleTarget">−14 LUFS</small></button>
+            <button data-t="-14">Streaming<small>−14 LUFS</small></button>
+            <button data-t="-16">Apple Music<small>−16 LUFS</small></button>
+            <button data-t="-9">Club / CD<small>−9 LUFS</small></button>
+            <button data-t="-23">Broadcast<small>−23 LUFS</small></button>
+            <button data-t="custom">Custom<small><input type="number" id="customTarget" min="-30" max="-5" step="0.5" value="-12"> LUFS</small></button>
+          </div>
+          <div class="row2">
+            <div>
+              <h3>True peak ceiling</h3>
+              <div class="chips small" id="ceilings">
+                <button data-c="-1" class="sel">−1.0</button><button data-c="-0.3">−0.3</button><button data-c="-2">−2.0</button>
+              </div>
+            </div>
+            <div class="refbox">
+              <h3 class="refh">Reference <span class="opt">optional</span><label class="swl" id="refLoudBox" hidden title="Match the loudness of the reference too"><span class="sw"><input type="checkbox" id="refLoud"><span></span></span> loudness too</label></h3>
+              <div class="refrow">
+                <button class="ghost small" id="btnRef">Choose…</button>
+                <span id="refName" class="refname">none</span>
+                <button class="ghost small x" id="btnRefClear" title="Remove the reference" hidden>✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="acol recog">
+          <h3>Recognized <span class="opt" id="recogSrc">YAMNet model</span></h3>
+          <div class="rbars" id="recogBars"></div>
+          <div class="rtop" id="recogTop"></div>
+        </div>
+        <div class="acol go">
+          <button id="btnAuto" class="big" disabled><i class="aprog" id="autoProg" aria-hidden="true"></i><span>✦</span> Analyse and master<em class="apct" id="autoPct"></em></button>
+          <ul class="notes" id="notes"></ul>
+        </div>
+      </div>
+      <!-- Input -->
+      <div class="pmod" data-pmod="input" hidden>
+        <div class="knobs" id="inKnobs"></div>
+        <div class="infobox" id="inInfo"></div>
+      </div>
+      <!-- M/S EQ -->
+      <div class="pmod eqmod" data-pmod="ms" hidden>
+        <div class="eqgraph"><canvas id="msCanvas"></canvas><div class="eqhint">drag the points · wheel on a point: Q · double click: reset</div>
+          <div class="mslegend"><span class="m" id="msLegA">MID</span><span class="s" id="msLegB">SIDE</span></div></div>
+        <div class="eqside">
+          <div class="segrow">
+            <div class="seg small" id="msModeSeg" title="Mid/Side: centre and sides. L/R: left and right channel, each with its own curve."><button data-v="0">M/S</button><button data-v="1">L/R</button></div>
+            <div class="seg small" id="msSoloSeg" title="Listen to one channel only, in mono (monitoring only: the export is never affected)"><button data-v="0">Stereo</button><button data-v="1" id="soloA">Mid</button><button data-v="2" id="soloB">Side</button></div>
+          </div>
+          <div class="seg small bandsel" id="msBands"></div>
+          <div class="knobs" id="msKnobs"></div>
+          <div class="knobs dynshared" id="msDynShared"></div>
+        </div>
+      </div>
+      <!-- Equalizer -->
+      <div class="pmod eqmod" data-pmod="eq" hidden>
+        <div class="eqgraph"><canvas id="eqCanvas"></canvas><div class="eqhint">drag the points · wheel on a point: Q · double click: reset</div></div>
+        <div class="eqside">
+          <div class="seg small bandsel" id="eqBands">
+            <button data-b="hp">High-pass</button><button data-b="ls" class="sel">Low</button><button data-b="p1">Low-mid</button><button data-b="p2">High-mid</button><button data-b="hs">High</button>
+          </div>
+          <div class="knobs" id="eqKnobs"></div>
+          <div class="knobs dynshared" id="eqDynShared"></div>
+        </div>
+      </div>
+      <!-- moduli in stile hardware (1.5): li costruisce modules.js (buildHwPanels) -->
+      <div class="pmod" data-pmod="comp" hidden></div>
+      <div class="pmod" data-pmod="width" hidden></div>
+      <div class="pmod" data-pmod="deess" hidden></div>
+      <div class="pmod" data-pmod="trans" hidden></div>
+      <div class="pmod" data-pmod="sat" hidden></div>
+      <div class="pmod" data-pmod="glue" hidden></div>
+      <div class="pmod" data-pmod="clip" hidden></div>
+      <div class="pmod" data-pmod="peq" hidden></div>
+      <div class="pmod" data-pmod="color" hidden></div>
+      <!-- Limiter -->
+      <div class="pmod limmod" data-pmod="lim" hidden>
+        <div class="limc"><div class="knobs" id="limKnobs"></div>
+          <label class="swl" title="Automatic release (like ARC): fast on transients, slow on dense passages, so the master does not pump"><span class="sw"><input type="checkbox" id="limAuto"><span></span></span> Auto release (ARC)</label>
+          <div class="segrow"><small>Peak detection</small><div class="seg small" id="limTpSeg" title="Sample peak: only the samples are kept under the ceiling (like a classic brickwall). True peak 4x: also the peaks between samples, as ITU-R BS.1770 and the streaming services measure them. True peak 8x: finer, catches even the last inter-sample overs."><button data-v="0">Sample</button><button data-v="1">TP 4x</button><button data-v="2">TP 8x</button></div></div>
+          <div class="segrow"><small>Character</small><div class="seg small" id="limTypeSeg" title="Transparent: 5 ms look-ahead, clean. Punchy: 1.5 ms look-ahead, lets more of the attack through (drums hit harder). Smooth: 8 ms look-ahead, the softest on dense and acoustic material."><button data-v="0">Transparent</button><button data-v="1">Punchy</button><button data-v="2">Smooth</button></div></div></div>
+        <div class="grhist"><canvas id="grCanvas"></canvas><div class="eqhint">limiter gain reduction, last 10 s</div></div>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <div class="mtitle">Levels</div>
+    <div class="levels">
+      <div class="lscale" id="lscale"></div>
+      <div class="lch"><div class="lbar"><i class="rms" id="rmsL"></i><i class="pk" id="pkL"></i><i class="hold" id="hdL"></i></div><span>L</span></div>
+      <div class="lch"><div class="lbar"><i class="rms" id="rmsR"></i><i class="pk" id="pkR"></i><i class="hold" id="hdR"></i></div><span>R</span></div>
+      <div class="lnums">
+        <div class="big click" id="tpBox" title="Maximum true peak · click to reset"><small>True peak</small><b id="mTP">–</b><span>dBTP</span></div>
+        <div class="big"><small>Momentary</small><b id="mM">–</b><span>LUFS</span></div>
+        <div class="big"><small>Short-term</small><b id="mS">–</b><span>LUFS</span></div>
+        <div class="big"><small>Integrated (master)</small><b id="mI">–</b><span>LUFS</span></div>
+      </div>
+    </div>
+    <div class="lufsbar" title="Short-term loudness against the target"><i id="lufsFill"></i><em id="lufsTarget"></em></div>
+    <div class="mtitle">Correlation</div>
+    <div class="corr"><i id="corrDot"></i><span>−1</span><span>0</span><span>+1</span></div>
+    <div class="mtitle">Analysis</div>
+    <table class="an" id="anTable">
+      <thead><tr><th></th><th>Before</th><th>After</th><th class="refcol" hidden>Ref.</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="mtitle">Tonal balance</div>
+    <canvas id="balance" class="balance"></canvas>
+    <div class="ballegend"><span class="b">Before</span><span class="a">After</span><span class="r" id="balRef" hidden>Reference</span></div>
+    <div class="mtitle">Stereo image</div>
+    <canvas id="sideVs" class="sidevs" title="Vectorscope: vertical = mono (centre), horizontal = out of phase. Wide cloud = wide stereo."></canvas>
+    <div class="mtitle" id="expTitle">Export</div>
+    <div class="export">
+      <select id="bits"><option value="24">WAV 24 bit</option><option value="16">WAV 16 bit (CD)</option><option value="32">WAV 32 bit float</option></select>
+      <select id="rate" title="Output sample rate (high-quality sinc resampling)"><option value="0">Same rate</option><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option><option value="88200">88.2 kHz</option><option value="96000">96 kHz</option></select>
+      <select id="ditherMode" title="Dither for 16 and 24 bit"><option value="tpdf">TPDF dither</option><option value="shaped">Noise-shaped dither</option><option value="off">No dither</option></select>
+      <div id="expMsg" class="tiny"></div>
+    </div>
+  </aside>
+</div>
+<div id="toast" class="toast" hidden></div>
+<div id="tip" class="tip" hidden></div>
+<div id="modMenu" class="modmenu" hidden></div>
+<div id="presetMenu" class="pmenu" hidden></div>
+<script src="lang.js"></script>
+<script src="widgets.js"></script>
+<script src="hw-components.js"></script>
+<script src="views.js"></script>
+<script src="channels.js"></script>
+<script src="app.js"></script>
+<script src="modules.js"></script>
+<script src="instances.js"></script>
+<script src="input.js"></script>
+<script src="presets.js"></script>
+<script src="extras.js"></script>
+<script src="email.js"></script>
+<script src="edition.js"></script>
+</body>
+</html>

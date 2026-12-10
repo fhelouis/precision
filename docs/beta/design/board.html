@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FCP PRECISION 1.6 · Hardware design system · specimen board</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* board-only scaffolding (not part of the system) */
+  html,body{margin:0;background:#07090B;color:#C9D1D6;font:12px/1.45 var(--hw-font);-webkit-font-smoothing:antialiased}
+  .page{width:1640px;margin:0 auto;padding:22px 20px 40px}
+  h2{font:700 11px var(--hw-font-legend);letter-spacing:.3em;text-transform:uppercase;color:#E6E0D5;margin:30px 0 10px;display:flex;gap:12px;align-items:center}
+  h2::after{content:"";flex:1;height:1px;background:#1E252B}
+  h2 small{font:500 11px var(--hw-font);letter-spacing:0;text-transform:none;color:#7E8C95}
+  .note{color:#8EA3AE;font-size:11px;margin:4px 0 0}
+  .grid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+  .card{padding:28px 16px 12px;min-width:120px}
+  .cap{font:600 9.5px var(--hw-font);color:#7E8C95;text-align:center;margin-top:8px;letter-spacing:.02em}
+  .sw{width:170px;height:84px;border-radius:6px;position:relative}
+  .sw span{position:absolute;left:8px;bottom:6px;font:600 10px var(--hw-font);color:inherit}
+  .tok{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .tok div{border-radius:5px;padding:30px 8px 6px;font:600 10px var(--hw-font);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .tok div b{display:block;font-weight:700}
+  .tok div i{font-style:normal;opacity:.8}
+  .states{display:grid;grid-template-columns:repeat(6,auto);gap:16px 26px;align-items:end;justify-items:center}
+  .states .cap{margin-top:4px}
+  /* forced states for the static screenshot */
+  .hw-btn.is-hover{color:var(--hw-silk);filter:brightness(1.12)}
+  .hw-knob.is-hover .k-skirt{filter:brightness(1.18)}.hw-knob.is-hover .hw-legend{color:var(--hw-value)}
+  .hw-knob.is-hover .hw-tip,.hw-knob.is-drag .hw-tip{opacity:1;transform:translate(-50%,-100%) scale(1)}
+  .hw-knob.is-drag .k-arc{opacity:1;filter:drop-shadow(0 0 2px var(--cap))}
+  .hw-knob.is-focus .k-skirt{stroke:var(--hw-ice);stroke-width:1.6}.hw-knob.is-focus .hw-value{box-shadow:var(--hw-focus);border-radius:3px}
+  .frame{border-radius:10px;padding:10px;box-shadow:0 0 0 1px #1A2026;margin-top:10px}
+  .frame .lbl{font:600 10px var(--hw-font);color:#7E8C95;margin:-2px 0 8px 2px}
+  .app{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:10px;align-items:start}
+  .mods{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .w1600{width:1600px}.w1100{width:1100px}
+  /* Passive EQ layout */
+  .peq .rg{align-items:center;justify-content:space-between;gap:2px;flex:none}
+  .peq .rg .pair{display:flex;gap:0;justify-content:center}
+  .peq .ctl{flex:none;align-items:center;justify-content:space-between;gap:6px;width:128px}
+  .peq .an{flex:1 1 0;min-width:180px;padding:20px 8px 8px}
+  .peq .an svg{width:100%;height:100%;display:block}
+  @container hwmod (max-width:1000px){.peq .an{display:none}}
+  /* Glue layout */
+  .glue .gr{flex:0 1 300px;min-width:220px;align-items:stretch;gap:8px;justify-content:center}
+  .glue .gr .hw-vu{max-height:170px}
+  .glue .grb{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;row-gap:6px}
+  .glue .kn{justify-content:space-evenly;align-items:center;gap:0}
+  .glue .kn .hw-row{width:100%;justify-content:space-evenly}
+  @container hwmod (max-width:900px){.glue .gr{flex-basis:220px;min-width:190px}}
+  /* meter column */
+  .mcol .hw-face{padding:22px 12px 12px;display:flex;flex-direction:column;gap:10px}
+  .mcol .lv{display:flex;gap:6px;height:210px;align-items:stretch}
+  .mcol .lv .hw-mscale{width:20px}
+  .mcol .bar{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .mcol .bar .hw-seg{flex:1;width:12px}
+  .mcol .bar small{font:700 7.5px var(--hw-font-legend);letter-spacing:.16em;color:var(--hw-silk-dim)}
+  .mcol .lcds{display:flex;flex-direction:column;gap:5px;flex:1}
+  .mcol .row2{display:flex;flex-direction:column;gap:4px}
+  .mcol .row2 .hd{display:flex;justify-content:space-between;font:700 7.5px var(--hw-font-legend);letter-spacing:.18em;color:var(--hw-silk-dim);text-transform:uppercase}
+  .mcol .row2 .hd b{color:var(--hw-silk);font-weight:700}
+</style>
+</head>
+<body class="dark">
+<div class="page">
+
+  <!-- title plate -->
+  <div class="hw-module" style="container-type:normal">
+    <div class="hw-plate hw-alu" style="height:34px;border-radius:6px;padding:0 12px;gap:12px">
+      <span class="hw-screw" style="--rot:20deg"></span>
+      <svg class="hw-sym" viewBox="0 0 200 200" style="width:20px;height:20px"><circle cx="100" cy="100" r="88" fill="none" stroke="#13181C" stroke-width="14"/><g stroke="#13181C" stroke-width="12" stroke-linecap="round"><path d="M46 86V114M64 72V128M82 62V138M100 74V126M118 62V138M136 68V132M154 84V116"/></g><path d="M62 50H138M62 150H138" stroke="#13181C" stroke-width="8" stroke-linecap="round"/></svg>
+      <span class="hw-name" style="font-size:12px">Precision · hardware design system</span>
+      <span class="hw-family" style="font-size:7px">1.6 beta · Feliciano Chiriaco Plugins</span>
+      <span class="hw-screw" style="--rot:-30deg"></span>
+    </div>
+  </div>
+  <p class="note">Specimen of tokens.css + components.js. Everything here is CSS gradients and inline SVG: no bitmaps, no web fonts. Dark "Studio" theme shown; Daylight swatch at the end of the materials row.</p>
+
+  <h2>1 · Materials <small>faces, trim, glass, dial, fasteners</small></h2>
+  <div class="grid">
+    <div class="sw hw-rack" style="box-shadow:inset 0 0 0 1px #1A2026"><span>--hw-rack · rack rails</span></div>
+    <div class="sw hw-face hw-screws"><span>satin anodized face</span></div>
+    <div class="sw hw-alu" style="color:#13181C"><span>brushed aluminium (plates)</span></div>
+    <div class="sw hw-glass"><span style="color:#8EA3AE">display glass</span></div>
+    <div class="sw" style="background:linear-gradient(180deg,#E6DCC3,#D5C8A9 70%,#B9AB8B);color:#1F1A12"><span>backlit meter dial</span></div>
+    <div class="sw" style="display:flex;gap:14px;align-items:center;justify-content:center;background:#151a1e;border-radius:6px"><span class="hw-screw" style="transform:scale(2)"></span><span class="hw-screw" style="transform:scale(2);--rot:-50deg"></span><span style="color:#8EA3AE">screws</span></div>
+    <div class="sw" style="background:linear-gradient(180deg,#F1EEE8,#E9E5DE 50%,#DDD8CF);color:#13181C"><span>Daylight face (body.light)</span></div>
+  </div>
+
+  <h2>2 · Colour tokens <small>measured WCAG contrast on the face they sit on</small></h2>
+  <div class="tok">
+    <div style="background:#1B2126;color:#E6E0D5"><b>--hw-silk #E6E0D5</b><i>legends · 12.4:1 on face</i></div>
+    <div style="background:#1B2126;color:#A9B6BE"><b>--hw-silk-dim #A9B6BE</b><i>scales, units · 7.8:1</i></div>
+    <div style="background:#1B2126;color:#F3EFE8"><b>--hw-value #F3EFE8</b><i>live values · 14.2:1</i></div>
+    <div style="background:#1B2126;color:#6B7A83"><b>--hw-silk-faint #6B7A83</b><i>minor ticks only · 3.7:1</i></div>
+    <div style="background:#06080A;color:#9BD6F5"><b>--hw-lcd #9BD6F5</b><i>LCD digits · 12.7:1 on glass</i></div>
+    <div style="background:#B4BABF;color:#13181C"><b>--hw-engrave #13181C</b><i>on aluminium · 9.1:1</i></div>
+    <div style="background:#E8A935;color:#2A1C04"><b>cap level · Amber</b><i>gain, threshold, drive</i></div>
+    <div style="background:#5DB6E8;color:#06263A"><b>cap freq · Ice</b><i>frequency, HPF, crossover</i></div>
+    <div style="background:#E9E3D8;color:#13181C"><b>cap shape · Cream</b><i>ratio, Q, knee, width</i></div>
+    <div style="background:#8EA3AE;color:#13181C"><b>cap time · Mist</b><i>attack, release</i></div>
+    <div style="background:#3A444C;color:#F3EFE8"><b>cap mix · Slate</b><i>mix, blend, amount</i></div>
+    <div style="background:#E8705A;color:#2D0D06"><b>cap cut · Coral</b><i>atten, ceiling, clip</i></div>
+  </div>
+
+  <h2>3 · Rotary controls <small>sizes, cap per function, states, stepped selector, concentric EQ knob</small></h2>
+  <div class="grid">
+    <div class="hw-face hw-screws card"><div class="hw-sec"><b>Sizes</b></div><div class="hw-row" id="kSizes" style="align-items:flex-end;gap:10px"></div></div>
+    <div class="hw-face hw-screws card"><div class="hw-sec"><b>Cap per function</b></div><div class="hw-row" id="kCaps" style="align-items:flex-end;gap:6px"></div></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="hw-face hw-screws card" style="padding-top:44px"><div class="hw-sec"><b>States</b><small>idle · hover · drag (Shift = fine) · keyboard focus · changed · disabled</small></div><div class="hw-row" id="kStates" style="align-items:flex-end;gap:22px"></div></div>
+    <div class="hw-face hw-screws card"><div class="hw-sec"><b>Detented selector</b></div><div class="hw-row" id="kSteps" style="align-items:flex-end;gap:14px"></div></div>
+    <div class="hw-face hw-screws card"><div class="hw-sec"><b>Concentric</b></div><div class="hw-row" id="kDual" style="gap:4px"></div></div>
+  </div>
+
+  <h2>4 · Switches, buttons, LEDs <small>idle · hover · pressed · on · disabled</small></h2>
+  <div class="grid">
+    <div class="hw-face hw-screws card"><div class="hw-sec"><b>Latching push buttons</b></div><div class="states" id="bLatch"></div></div>
+    <div class="hw-face hw-screws card"><div class="hw-sec"><b>Illuminated</b></div><div class="states" id="bIllum" style="grid-template-columns:repeat(3,auto)"></div></div>
+    <div class="hw-face hw-screws card"><div class="hw-sec"><b>Toggles</b></div><div class="states" id="bToggle" style="grid-template-columns:repeat(4,auto)"></div></div>
+    <div class="hw-face hw-screws card"><div class="hw-sec"><b>LEDs</b></div><div class="states" id="bLeds" style="grid-template-columns:repeat(6,auto)"></div></div>
+  </div>
+
+  <h2>5 · Displays and meters <small>LCD windows, needle meters, segment bars with peak hold</small></h2>
+  <div class="grid">
+    <div class="hw-face hw-screws card" style="width:300px"><div class="hw-sec"><b>LCD</b></div><div id="dLcd" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div><div style="margin-top:8px" class="hw-glass hw-lcdsel" id="dSel"></div></div>
+    <div class="hw-face hw-screws card" style="width:250px"><div class="hw-sec"><b>VU</b></div><div id="mVu"></div></div>
+    <div class="hw-face hw-screws card" style="width:250px"><div class="hw-sec"><b>Gain reduction</b></div><div id="mGr"></div></div>
+    <div class="hw-face hw-screws card" style="width:250px"><div class="hw-sec"><b>Drive</b></div><div id="mDr"></div></div>
+    <div class="hw-face hw-screws card" style="width:300px"><div class="hw-sec"><b>Segment bars</b></div><div id="mSeg" style="display:flex;gap:16px;height:150px;align-items:stretch"></div></div>
+  </div>
+
+  <h2>6 · Modules in context <small>wide window 1600 px</small></h2>
+  <div class="frame hw-rack w1600" id="fWide"><div class="lbl">App window 1600 px · module column + 264 px meter column</div></div>
+
+  <h2>7 · Modules in context <small>narrow window 1100 px (app minimum; plugin windows shrink further)</small></h2>
+  <div class="frame hw-rack w1100" id="fNarrow"><div class="lbl">App window 1100 px · knobs step down one size, the Passive EQ analyzer folds into the main display</div></div>
+</div>
+
+<script src="components.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const sg = (v, d = 1) => (v > 0.0001 ? '+' : v < -0.0001 ? '−' : '') + Math.abs(v).toFixed(d);
+const hz = f => f >= 1000 ? (f / 1000).toFixed(f >= 10000 ? 1 : 2) + ' kHz' : Math.round(f) + ' Hz';
+const dB = v => sg(v) + ' dB';
+const P = {
+  thr:  { id: 'glueThreshold', min: -40, max: 0, default: -18, unit: 'dB', fmt: dB, scale: [-40, -30, -20, -10, 0] },
+  mk:   { id: 'glueMakeup', min: -6, max: 12, default: 0, unit: 'dB', fmt: dB, scale: [-6, 0, 6, 12] },
+  ratio:{ id: 'glueRatio', steps: [1.5, 2, 4, 10], default: 4, fmt: v => v + ':1', stepLabel: v => String(v) },
+  att:  { id: 'glueAttack', steps: [0.1, 0.3, 1, 3, 10, 30], default: 10, fmt: v => v + ' ms' },
+  rel:  { id: 'glueRelease', steps: [100, 300, 600, 1200, 0], default: 0, fmt: v => v ? (v >= 1000 ? v / 1000 + ' s' : v + ' ms') : 'AUTO', stepLabel: v => v ? (v >= 1000 ? v / 1000 + 's' : '.' + v / 100) : 'A' },
+  hpf:  { id: 'glueHpf', steps: [0, 60, 90, 120, 150, 185], default: 90, fmt: v => v ? v + ' Hz' : 'OFF', stepLabel: v => v ? String(v) : 'OFF' },
+  mix:  { id: 'glueMix', min: 0, max: 100, default: 100, fmt: v => Math.round(v) + ' %', scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
+  freq: { id: 'eqFreq', min: 20, max: 20000, default: 1000, fmt: hz },
+  q:    { id: 'eqQ', min: 0.1, max: 1, default: 0.5, fmt: v => v.toFixed(2), scale: [[0.1, 'SHARP'], [1, 'BROAD']] },
+  att2: { id: 'compAttack', min: 0, max: 100, default: 30, fmt: v => Math.round(v) + ' ms', scale: [0, 50, 100] },
+  ceil: { id: 'ceiling', min: -6, max: 0, default: -1, fmt: v => sg(v) + ' dBTP', scale: [-6, -3, -1, 0] },
+  out:  { id: 'peqOut', min: -12, max: 6, default: 0, unit: 'dB', fmt: dB, scale: [-12, -6, 0, 6] },
+  in:   { id: 'inputGain', min: -24, max: 24, default: 0, unit: 'dB', fmt: dB, scale: [-24, -12, 0, 12, 24] },
+};
+// log frequency knob through custom toNorm is not in the fallback: demo knobs use linear scale except where steps exist
+P.freq = { id: 'eqFreq', steps: [30, 60, 100, 200, 500, 1000, 2000, 5000, 10000], default: 1000, fmt: hz, stepLabel: v => v >= 1000 ? v / 1000 + 'k' : String(v) };
+const K = (p, lab, size, v, cls) => { const k = new HWKnob(p, lab, () => {}, size); if (v != null) k.set(v); if (cls) k.el.classList.add(...cls.split(' ')); return k.el; };
+
+// 3 · rotary
+$('kSizes').append(K(P.in, 'Small', 's', 6), K(P.in, 'Medium', 'm', -4), K(P.thr, 'Large', 'l', -22), K(P.thr, 'X-large', 'xl', -12));
+$('kCaps').append(K(P.thr, 'Threshold', 'm', -20), K({ ...P.freq, steps: null, min: 20, max: 200, default: 90, id: 'glueHpf', fmt: v => Math.round(v) + ' Hz', scale: [20, 60, 120, 200] }, 'S/C HPF', 'm', 90),
+  K({ id: 'compRatio', min: 1, max: 10, default: 4, fmt: v => v.toFixed(1) + ':1', scale: [1, 2, 4, 10] }, 'Ratio', 'm', 4), K(P.att2, 'Attack', 'm', 30), K(P.mix, 'Mix', 'm', 80), K(P.ceil, 'Ceiling', 'm', -1));
+$('kStates').append(K(P.thr, 'Idle', 'm', -18), K(P.thr, 'Hover', 'm', -24, 'is-hover'), K(P.thr, 'Drag', 'm', -9, 'is-drag fine'), K(P.thr, 'Focus', 'm', -30, 'is-focus'), K(P.mk, 'Changed', 'm', 3), K(P.mk, 'Disabled', 'm', 0, 'disabled'));
+$('kSteps').append(K(P.ratio, 'Ratio', 'm', 4), K(P.rel, 'Release', 'm', 0), K(P.freq, 'Frequency', 'l', 2000));
+const dual = (fs, fd, gmax, lab, kind, f, g) => { const d = new HWDualKnob({ id: 'f', steps: fs, default: fd, fmt: hz }, { id: 'g', min: 0, max: gmax, default: 0, fmt: v => (kind === 'cut' ? '−' : '+') + v.toFixed(1) + ' dB' }, lab, null, null, kind); d.setF(f); d.setG(g); return d.el; };
+$('kDual').append(dual([20, 30, 45, 60, 100, 150], 60, 10, 'Boost', 'boost', 60, 4), dual([200, 400, 700, 1000, 2000, 3000], 700, 12, 'Atten', 'cut', 400, 2.5));
+
+// 4 · buttons
+const cap = t => Object.assign(document.createElement('div'), { className: 'cap', textContent: t });
+const cell = (el, t) => { const d = document.createElement('div'); d.style.cssText = 'display:flex;flex-direction:column;align-items:center'; d.append(el, cap(t)); return d; };
+const btn = (lab, o, cls) => { const b = HW.HWButton(lab, o); if (cls) b.classList.add(...cls.split(' ')); return b; };
+$('bLatch').append(cell(btn('Bypass', {}), 'idle'), cell(btn('Bypass', {}, 'is-hover'), 'hover'), cell(btn('Bypass', {}, 'pressed'), 'pressed'),
+  cell(btn('Listen', { on: true }), 'on · ice'), cell(btn('Auto', { on: true, color: 'amber' }), 'on · amber'), cell(btn('Clip', { on: true, color: 'coral' }), 'on · coral'),
+  cell(btn('Solo', { latching: false, led: false }), 'momentary'), cell((() => { const b = btn('Off', {}); b.disabled = true; return b; })(), 'disabled'),
+  cell(HW.HWBtnGroup([[0, 'Off'], [2, '2x'], [4, '4x']], 2).el, 'radio group'));
+$('bLatch').lastElementChild.style.gridColumn = 'span 2';
+$('bIllum').append(cell(HW.HWIllum('In'), 'off'), cell(HW.HWIllum('In', { on: true }), 'on · amber'), cell(HW.HWIllum('Link', { on: true, color: 'ice' }), 'on · ice'),
+  cell(HW.HWIllum('Mute', { color: 'coral' }), 'off · coral'), cell(HW.HWIllum('Mute', { on: true, color: 'coral' }), 'on · coral'), cell((() => { const b = HW.HWIllum('In'); b.disabled = true; return b; })(), 'disabled'));
+const rocker = on => { const r = document.createElement('button'); r.className = 'hw-rocker'; r.setAttribute('role', 'switch'); r.setAttribute('aria-checked', on); r.onclick = () => r.setAttribute('aria-checked', r.getAttribute('aria-checked') !== 'true'); return r; };
+$('bToggle').append(cell(HW.HWToggle('Stereo', 'Dual mono', false).el, 'bat · up'), cell(HW.HWToggle('Stereo', 'Dual mono', true).el, 'bat · down'), cell(rocker(false), 'rocker off'), cell(rocker(true), 'rocker on'));
+const ledc = (c, t) => { const e = HW.HWLed(c.split(' ')[0], false, true); e.className = 'hw-led lg ' + c; return cell(e, t); };
+$('bLeds').append(ledc('', 'off'), ledc('ice on', 'on'), ledc('warn', 'warn'), ledc('clip', 'clip'), ledc('cream on', 'signal'), ledc('ice on dim', 'armed'));
+
+// 5 · displays and meters
+const lcd = (l, v, u, o) => HW.HWLcd(l, v, u, o).el;
+$('dLcd').append(lcd('True peak', '−1.2', 'dBTP'), lcd('Short-term', '−10.5', 'LUFS'), lcd('Gain red.', '−2.4', 'dB', { cls: 'amber' }), lcd('Over', '+0.3', 'dB', { cls: 'coral' }));
+['Wide', 'Split', 'Voice'].forEach((t, i) => { const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', i === 1); $('dSel').append(b); });
+const vu = HW.HWNeedle({ kind: 'vu' }); vu.set(-3); $('mVu').append(vu.el);
+const gr = HW.HWNeedle({ kind: 'gr' }); gr.set(3.2); $('mGr').append(gr.el);
+const dr = HW.HWNeedle({ kind: 'drive' }); dr.set(7); $('mDr').append(dr.el);
+const segDemo = (v, pk, o, lab) => { const s = HW.HWSeg(o); s.set(v, pk); const c = document.createElement('div'); c.className = 'hw-col'; c.style.cssText = 'gap:4px'; s.el.style.flex = '1'; c.append(s.el, cap(lab)); return c; };
+const sd = $('mSeg');
+sd.append(segDemo(.55, .72, {}, 'level'), segDemo(.88, .97, {}, 'hot'), segDemo(1, 1, {}, 'clip'), segDemo(.3, 0, { gr: true }, 'GR'));
+{ const c = document.createElement('div'); c.style.cssText = 'display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center';
+  const h = HW.HWSeg({ h: true }); h.set(.7, .8); const g = HW.HWSeg({ h: true, gr: true }); g.set(.22, 0);
+  const co = document.createElement('div'); co.className = 'hw-corr'; co.style.setProperty('--c', .62); co.append(document.createElement('b'));
+  c.append(h.el, cap('loudness'), g.el, cap('GR · right to left'), co, cap('correlation')); sd.append(c); }
+
+// 6/7 · modules in context
+const SYM = '<svg class="hw-sym" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#13181C" stroke-width="16"/><path d="M46 86V114M64 72V128M82 62V138M100 74V126M118 62V138M136 68V132M154 84V116" stroke="#13181C" stroke-width="13" stroke-linecap="round"/></svg>';
+function module(name, cls) {
+  const m = document.createElement('div'); m.className = 'hw-module ' + cls;
+  m.innerHTML = `<div class="hw-plate hw-alu"><span class="hw-screw"></span>${SYM}<span class="hw-name">${name}</span><span class="hw-family">Precision · Feliciano Chiriaco Plugins</span><span class="hw-screw" style="--rot:-40deg"></span></div><div class="hw-body"></div>`;
+  return [m, m.querySelector('.hw-body')];
+}
+function face(title, cls, sub) { const f = document.createElement('div'); f.className = 'hw-face ' + (cls || ''); f.innerHTML = `<div class="hw-sec"><b>${title}</b>${sub ? '<small>' + sub + '</small>' : ''}</div>`; return f; }
+const row = (...els) => { const r = document.createElement('div'); r.className = 'hw-row'; r.append(...els); return r; };
+
+function peq() {
+  const [m, body] = module('Passive EQ', 'peq');
+  const D = (fs, fd, f, g, lab, kind, gmax = 10) => dual(fs, fd, gmax, lab, kind, f, g);
+  const sk = (p, lab, v) => K(p, lab, 's', v);
+  const cut = { id: 'peqLmCut', min: 0, max: 12, default: 0, fmt: v => '−' + v.toFixed(1) + ' dB', scale: [0, 6, 12] };
+  const lo = face('Low', 'rg'); lo.append(D([20, 30, 45, 60, 100, 150], 60, 60, 3, 'Boost', 'boost'), D([20, 30, 60, 100, 200, 400], 100, 200, 2, 'Atten', 'cut', 12));
+  const lm = face('Lo-mid', 'rg'); lm.append(D([100, 200, 300, 500, 700, 1000], 300, 300, 1.5, 'Boost', 'boost'), row(sk(cut, 'Cut', 0), sk(P.q, 'Q', .5)));
+  const md = face('Mid', 'rg'); md.append(D([700, 1000, 1500, 2000, 3000, 4000], 1500, 1500, 1.5, 'Boost', 'boost'), D([200, 400, 700, 1000, 2000, 3000], 700, 1000, 0, 'Atten', 'cut', 12));
+  const hm = face('Hi-mid', 'rg'); hm.append(D([2000, 3000, 4500, 6000, 8000, 10000], 4500, 4500, 0, 'Boost', 'boost'), row(sk(cut, 'Cut', 1.5), sk(P.q, 'Q', .7)));
+  const hi = face('High', 'rg'); hi.append(D([3000, 5000, 8000, 10000, 12000, 16000], 12000, 12000, 3, 'Boost', 'boost'), D([5000, 10000, 20000], 10000, 10000, 1, 'Atten', 'cut', 12));
+  const an = face('Analyzer', 'an hw-glass-host', 'in · out · eq');
+  an.insertAdjacentHTML('beforeend', `<div class="hw-glass" style="flex:1;min-height:0;padding:6px"><svg viewBox="0 0 400 200" preserveAspectRatio="none">
+    <g stroke="rgba(142,163,174,.12)" stroke-width="1">${[40, 80, 120, 160].map(y => `<path d="M0 ${y}H400"/>`).join('')}${[30, 75, 120, 175, 220, 265, 320, 365].map(x => `<path d="M${x} 0V200"/>`).join('')}</g>
+    <path d="M0 70 C40 60 60 58 90 66 S150 80 190 96 S260 120 300 140 S360 165 400 190 V200 H0Z" fill="rgba(93,182,232,.16)" stroke="rgba(93,182,232,.8)" stroke-width="1.2"/>
+    <path d="M0 98 C30 96 50 86 80 88 S130 104 170 101 S240 94 280 97 S330 84 360 82 S390 96 400 100" fill="none" stroke="#E8A935" stroke-width="2"/>
+    <g fill="#E8A935" stroke="#07090B"><circle cx="60" cy="87" r="4"/><circle cx="345" cy="83" r="4"/></g><circle cx="120" cy="103" r="4" fill="#E8705A" stroke="#07090B"/>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#8EA3AE"><text x="4" y="12">+12</text><text x="4" y="104">0</text><text x="4" y="196">−12</text></g></svg></div>`);
+  const ctl = face('Channel', 'ctl');
+  const grp = HW.HWBtnGroup([['L', 'L'], ['R', 'R'], ['LINK', 'Link']], 'L', null);
+  const inb = HW.HWIllum('In', { on: true });
+  const tg = HW.HWToggle('Stereo', 'Dual mono', true).el;
+  ctl.append(row(tg, inb), grp.el, K(P.out, 'Output', 'm', 0));
+  ctl.children[1].style.cssText = 'margin-top:4px;align-items:center;justify-content:space-around;width:100%';
+  grp.el.style.cssText = 'gap:3px'; grp.el.querySelectorAll('.hw-btn').forEach(b => { b.style.padding = '0 6px'; });
+  body.append(lo, lm, md, hm, hi, an, ctl);
+  return m;
+}
+function glue() {
+  const [m, body] = module('Glue', 'glue');
+  const g = face('Gain reduction', 'gr'); const n = HW.HWNeedle({ kind: 'gr' }); n.set(2.6);
+  const bot = document.createElement('div'); bot.className = 'grb';
+  bot.append(HW.HWIllum('In', { on: true }), HW.HWBtnGroup([[0, 'Off'], [2, '2x'], [4, '4x']], 2).el, (() => { const l = HW.HWLcd('GR', '−2.6', 'dB', { cls: 'amber sm' }).el; l.style.minWidth = '64px'; return l; })());
+  g.append(n.el, bot);
+  const k = face('Bus compressor', 'hw-grow kn', 'stepped controls are detented');
+  k.append(row(K(P.thr, 'Threshold', 'l', -22), K(P.ratio, 'Ratio', 'm', 4), K(P.att, 'Attack', 'm', 10), K(P.rel, 'Release', 'm', 0)),
+           row(K(P.mk, 'Makeup', 'm', 2), K(P.hpf, 'S/C HPF', 'm', 90), K(P.mix, 'Mix', 'm', 100)));
+  body.append(g, k);
+  return m;
+}
+function meters() {
+  const [m, body] = module('Meters', 'mcol');
+  m.querySelector('.hw-family').textContent = 'Out';
+  body.style.height = 'auto';
+  const f = face('Levels', '', 'dBFS'); f.style.flex = '1';
+  const lv = document.createElement('div'); lv.className = 'lv';
+  const sc = document.createElement('div'); sc.className = 'hw-mscale';
+  [0, -3, -6, -12, -18, -24, -36, -48, -60].forEach(d => { const s = document.createElement('span'); s.textContent = d ? '−' + -d : '0'; s.style.bottom = `calc(${(d + 60) / 60} * (100% - 26px) + 13px)`; sc.append(s); });
+  const bar = (lab, v, pk, o = {}) => { const c = document.createElement('div'); c.className = 'bar'; const s = HW.HWSeg(o); s.set(v, pk); const l = HW.HWLed(o.gr ? 'amber' : 'clip'); l.className = 'hw-led ' + (lab === 'R' ? 'clip' : ''); const sm = document.createElement('small'); sm.textContent = lab; c.append(l, s.el, sm); return c; };
+  const lcds = document.createElement('div'); lcds.className = 'lcds';
+  lcds.append(lcd('True peak', '−1.2', 'dBTP'), lcd('Momentary', '−9.8', 'LUFS'), lcd('Short-term', '−10.5', 'LUFS'), lcd('Integrated', '−11.0', 'LUFS', { cls: 'amber' }));
+  lv.append(sc, bar('L', .9, .97), bar('R', .88, 1), bar('GR', .12, 0, { gr: true }), lcds);
+  const r1 = document.createElement('div'); r1.className = 'row2'; r1.innerHTML = '<div class="hd"><span>Loudness</span><b>target −11 LUFS</b></div>';
+  const h = HW.HWSeg({ h: true }); h.set(.78, .82); r1.append(h.el);
+  const r2 = document.createElement('div'); r2.className = 'row2'; r2.innerHTML = '<div class="hd"><span>−1</span><b>Correlation</b><span>+1</span></div>';
+  const co = document.createElement('div'); co.className = 'hw-corr'; co.style.setProperty('--c', .64); co.append(document.createElement('b')); r2.append(co);
+  const r3 = document.createElement('div'); r3.className = 'row2'; r3.innerHTML = '<div class="hd"><span>Limiter GR</span><b>−1.8 dB</b></div>';
+  const g = HW.HWSeg({ h: true, gr: true }); g.set(.18, 0); r3.append(g.el);
+  f.append(lv, r1, r2, r3);
+  body.append(f);
+  return m;
+}
+for (const id of ['fWide', 'fNarrow']) {
+  const app = document.createElement('div'); app.className = 'app';
+  const mods = document.createElement('div'); mods.className = 'mods';
+  mods.append(peq(), glue());
+  app.append(mods, meters());
+  $(id).append(app);
+}
+</script>
+</body>
+</html>

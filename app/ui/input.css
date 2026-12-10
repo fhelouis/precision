@@ -1,0 +1,73 @@
+/* FCP PRECISION 1.6 beta · pannello Input (sezione d'ingresso da console) sul sistema grafico hardware (hw.css).
+   Tutte le regole sono limitate a .pmod[data-pmod=input]: gli altri moduli non cambiano.
+   Il pannello e' alto 292 px (260 utili): la targhetta e il corpo riempiono l'altezza invece dei 3 RU della tavola.
+   Larghezza: le manopole scendono di misura con le container query di hw.css (900 / 640 px), qui sotto i passi propri
+   del modulo; sotto i 560 px le sezioni vanno a capo e il pannello scorre in verticale (mai tagli a destra). */
+.pmod[data-pmod=input]{gap:0;align-items:stretch;min-width:0}
+.pmod[data-pmod=input] .in-mod{flex:1 1 auto;height:100%;min-width:0}
+.pmod[data-pmod=input] .hw-body{height:auto;flex:1 1 0;min-height:0;overflow:hidden}
+.pmod[data-pmod=input] .hw-body>.hw-face{padding:20px 8px 6px;justify-content:center}
+.pmod[data-pmod=input] .hw-plate .in-plsub{font:600 7.5px/1 var(--hw-font-legend);letter-spacing:.2em;text-transform:uppercase;color:var(--hw-engrave-dim);white-space:nowrap}
+.pmod[data-pmod=input] .in-fill{flex:1 1 auto;align-items:center;justify-content:center;gap:8px;min-height:0}
+.pmod[data-pmod=input] .hw-col{gap:5px}
+
+/* GAIN */
+.pmod[data-pmod=input] .in-gain{flex:0 0 auto}
+.pmod[data-pmod=input] .in-phase{gap:6px;justify-content:center}
+.pmod[data-pmod=input] .in-phase .hw-btn{min-width:0;padding:0 8px}
+
+/* FILTERS: manopola spenta = scala e cappuccio attenuati (il LED dice se il filtro e' acceso) */
+.pmod[data-pmod=input] .in-filt{flex:0 0 auto}
+.pmod[data-pmod=input] .in-filt .hw-col{gap:4px}
+.pmod[data-pmod=input] .in-filt .hw-btn{height:20px;min-width:0;padding:0 8px}
+.pmod[data-pmod=input] .in-filt .hw-btngroup .hw-btn{padding:0 6px;gap:4px}
+.pmod[data-pmod=input] .hw-knob.in-off svg{opacity:.55}
+.pmod[data-pmod=input] .hw-knob.in-off .hw-value{color:var(--hw-silk-dim)}
+
+/* PREAMP: selettore del carattere nel vetro, un LED per scatto */
+.pmod[data-pmod=input] .in-pre{flex:1 1 auto;min-width:0}
+.pmod[data-pmod=input] .in-chars{display:flex;flex-direction:column;gap:1px;padding:5px 4px;flex:0 0 auto;min-width:0}
+.pmod[data-pmod=input] .in-char{appearance:none;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;gap:7px;
+  padding:4px 9px 4px 6px;border-radius:2px;font:700 8.5px/1 var(--hw-font-legend);letter-spacing:.16em;text-transform:uppercase;color:#6F8B9B;white-space:nowrap;text-align:left}
+.pmod[data-pmod=input] .in-char:hover{color:#9DB8C7}
+.pmod[data-pmod=input] .in-char[aria-checked=true]{color:var(--hw-lcd);background:rgba(93,182,232,.10);text-shadow:0 0 6px rgba(93,182,232,.8)}
+.pmod[data-pmod=input] .in-char:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--hw-ice)}
+.pmod[data-pmod=input] .in-char .hw-led{width:6px;height:6px}
+.pmod[data-pmod=input] .in-dm{gap:2px;flex-direction:row;align-items:center}
+
+/* METER */
+.pmod[data-pmod=input] .in-met{flex:0 1 auto;min-width:0}
+.pmod[data-pmod=input] .in-vu{width:132px;flex:0 1 132px;min-width:96px}
+.pmod[data-pmod=input] .in-segbox{gap:3px;align-items:stretch;height:150px;flex:none}
+.pmod[data-pmod=input] .in-seg{height:100%}
+.pmod[data-pmod=input] .in-scale{width:16px;height:100%}
+.pmod[data-pmod=input] .in-mcol{gap:5px;align-items:stretch;flex:none}
+.pmod[data-pmod=input] .in-lcd{min-width:78px}
+.pmod[data-pmod=input] .in-leds{align-items:flex-start;gap:5px;padding-left:2px}
+.pmod[data-pmod=input] .in-leds .hw-legend{font-size:7.5px}
+
+/* passi di larghezza del modulo (in aggiunta a quelli di hw.css) */
+@container hwmod (max-width:1000px){
+  .pmod[data-pmod=input] .in-dm{flex-direction:column;gap:0}
+  .pmod[data-pmod=input] .in-vu{width:112px;flex-basis:112px}
+}
+@container hwmod (max-width:900px){
+  .pmod[data-pmod=input] .hw-body{--hw-k-xl:62px;--hw-k-l:48px;--hw-k-m:42px;--hw-k-s:34px}
+  .pmod[data-pmod=input] .in-segbox{height:132px}
+}
+@container hwmod (max-width:760px){
+  .pmod[data-pmod=input] .hw-body{--hw-k-xl:54px;--hw-k-l:44px;--hw-k-m:38px;--hw-k-s:32px;--hw-gap:5px}
+  .pmod[data-pmod=input] .hw-body>.hw-face{padding:20px 5px 6px}
+  .pmod[data-pmod=input] .in-char{padding:4px 6px 4px 4px;letter-spacing:.1em;gap:5px}
+  .pmod[data-pmod=input] .in-vu{display:none}
+  .pmod[data-pmod=input] .hw-plate .in-plsub{display:none}
+}
+@container hwmod (max-width:560px){
+  .pmod[data-pmod=input] .hw-body{flex-wrap:wrap;height:auto;flex:none;overflow:visible}
+  .pmod[data-pmod=input] .hw-body>.hw-face{flex:1 1 40%;min-height:150px}
+  .pmod[data-pmod=input] .in-mod{height:auto}
+}
+/* ripiego senza container query (WebView vecchie): gli stessi passi sulla finestra */
+@supports not (container-type:inline-size){
+  @media (max-width:1240px){.pmod[data-pmod=input] .hw-body{--hw-k-xl:54px;--hw-k-l:44px;--hw-k-m:38px;--hw-k-s:32px}.pmod[data-pmod=input] .in-dm{flex-direction:column}.pmod[data-pmod=input] .in-vu{display:none}}
+}
