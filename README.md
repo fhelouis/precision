@@ -5,7 +5,7 @@ FCP PRECISION, the mastering software by Feliciano Chiriaco Plugins: one C++ DSP
 Part of **Feliciano Chiriaco Plugins (FCP)** · https://felicianochiriaco.it/software-precision.html · all FCP software: **FCP Factory** (https://felicianochiriaco.it/software-factory.html).
 
 ## License
-GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7: visible attribution to Feliciano Chiriaco; the names and logos FCP and FCP PRECISION are not licensed as trademarks.
+GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7 (see `NOTICE.txt`): visible attribution to Feliciano Chiriaco; the names and logos FCP and FCP PRECISION are not licensed as trademarks.
 
 ## Notes
 - This repository contains the source code only, published without the private development history.
