@@ -201,7 +201,7 @@ static void testTable() {
         if (e->kind == EditionKind::Module) ++modules;
         if (e->kind == EditionKind::Viewer) ++viewers;
         if (e->kind == EditionKind::Meter) ++meters;
-        if (!isMother(*e)) CHECK(editionVersion(*e) == "1.6.0", "%s: versione %s", e->name, editionVersion(*e).c_str());
+        if (!isMother(*e)) CHECK(editionVersion(*e) == "1.6.1", "%s: versione %s", e->name, editionVersion(*e).c_str());
     }
     CHECK(sub.size() == all.size() && fuid.size() == all.size() && bid.size() == 2 * all.size() && key.size() == all.size() && bundle.size() == all.size(),
           "subtype, FUID, bundle id, chiavi e bundle tutti diversi");

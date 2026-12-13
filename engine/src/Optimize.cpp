@@ -239,7 +239,7 @@ struct Scorer {
     AudioBuffer mixEx;            // 1.5: gli spezzoni del mix, riferimento per la distorsione
 
     // 1.5: penalita' di saturazione: bassi oltre -13 dB, medio-bassi oltre -11 dB di residuo non lineare (Distortion).
-    // Il master di Feliciano del 17 marzo sta a -13,3 / -11,5; PRECISION 1.4 a -9,7 nei bassi ("troppo saturo").
+    // Il master di riferimento sta a -13,3 / -11,5; PRECISION 1.4 a -9,7 nei bassi ("troppo saturo").
     double dirt(const AudioBuffer& out) const {
         if (mixEx.frames() == 0) return 0;
         Distortion d = distortion(mixEx, out);

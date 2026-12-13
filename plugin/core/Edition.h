@@ -38,6 +38,6 @@ std::vector<size_t> editionParamIndices(const EditionInfo& e);
 int editionOnIndex(const EditionInfo& e);  // indice di onParam, -1 se non c'e'
 const char* editionKindKey(EditionKind k);  // "mother" "module" "meter" "viewer"
 std::string editionBundleId(const EditionInfo& e, const char* format);  // format "au" / "vst3"
-std::string editionVersion(const EditionInfo& e);                       // "1.6.0" (madre: "1.6.0-beta.1")
+std::string editionVersion(const EditionInfo& e);                       // "1.6.1"
 
 }  // namespace precision

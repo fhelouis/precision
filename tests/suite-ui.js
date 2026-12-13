@@ -25,7 +25,7 @@ const EDFLAG = `(() => {
   let t = 0;
   P.onEvent = f => on(ev => {
     if (ev.type === 'hello') {
-      ev.edition = Object.assign({ version: '1.6.0', latency: 0 }, ED);
+      ev.edition = Object.assign({ version: '1.6.1', latency: 0 }, ED);
       if (ED.onParam) ev.params[ED.onParam] = 1;
       if (n === 6) { ev.busLayout = '5.1'; ev.busOrder = labels.join(' '); }
     }

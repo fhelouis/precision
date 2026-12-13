@@ -170,7 +170,7 @@ function showNag() {
     const d = overlay('nag'), c = el('div', 'ncard');
     c.innerHTML = `<img class="nlogo" src="logo.svg" alt=""><h2>${T('Thank you for using PRECISION')}</h2>
       <p>${T('PRECISION is free and open source (AGPL-3.0). If it helps your music, support it with a donation to MID SIDE APS, the association that funds Feliciano Chiriaco Plugins.')}</p>
-      <p><b>${T('Suggested donation: 10 €.')}</b> ${T('All FCP software (VIXER, FLUID, PRECISION and the others): 30 € in all.')}</p>
+      <p><b>${T('Suggested donation: 10 €.')}</b> ${T('All FCP software (VIXER, FLUID, PRECISION and the others): 30 € in a single donation.')}</p>
       <p class="nfree">${T("PRECISION is free and works completely. If you haven't donated, this window only asks you to wait 8 seconds each time you open your DAW (in the app: at each start).")}</p>
       <div class="ncount"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="nbg"/><circle cx="22" cy="22" r="19" class="nfg"/></svg><b>${NAG_S}</b></div>
       <div class="nbtns"><button class="don">♥ ${PRICE} € · PRECISION</button><button class="ghost all">♥ ${PRICE_ALL} € · ${T('All FCP')}</button><button class="ghost oth">${T('Another amount')}</button><button class="primary go" hidden>${T('Continue')}</button></div>
@@ -179,7 +179,8 @@ function showNag() {
     c.querySelector('.don').onclick = () => P.openUrl(donateURL(PRICE));
     c.querySelector('.all').onclick = () => P.openUrl(donateURL(PRICE_ALL));
     c.querySelector('.oth').onclick = () => P.openUrl(donateURL());
-    const close = () => { d.remove(); if (P.nagDone) P.nagDone(); done(); };
+    const close = () => { if (!d.isConnected) return; d.remove(); if (P.nagDone) P.nagDone(); done(); };
+    d.__close = close; // la risposta del server arrivata tardi (autoSupporter) chiude la finestra
     c.querySelector('.go').onclick = close;
     c.querySelector('.lnk').onclick = () => { close(); showAbout(); };
     let n = NAG_S;
@@ -197,7 +198,7 @@ function showNag() {
 // ---------- informazioni e licenza
 function licStatus() {
   if (LIC && LIC.owner) return T('★ Licensed to the author');
-  if (LIC && LIC.licensed) return T('♥ Supporter — thank you!');
+  if (LIC && LIC.licensed) return LIC.label ? '♥ ' + LIC.label : T('♥ Supporter — thank you!');
   return T('✓ Free · works completely (8-second wait at each DAW start)');
 }
 async function licCheck(email) {
@@ -210,7 +211,7 @@ async function licCheck(email) {
   try { const t = P.licensePost ? await P.licensePost({ action: 'status', email, version: 'PRECISION ' + (S.version || '') }) : null; j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
   if (!j) return { ok: false, error: T('An internet connection is needed to check the donation (once).') };
   const ok = !!(j.ok && (j.donor || (Array.isArray(j.products) && j.products.includes('precision'))));
-  LIC = { email, licensed: ok, owner: false, checked: new Date().toISOString() }; saveLic();
+  LIC = { email, licensed: ok, label: ok ? String(j.label || '').replace(/[^A-Za-z0-9 ,-]/g, '').slice(0, 90) : '', owner: false, checked: new Date().toISOString() }; saveLic();
   return ok ? { ok: true, msg: T('♥ Thank you! The support window will not appear any more.') }
     : { ok: false, error: T('No donation found yet for this email: PayPal can take a few minutes. Donated with another email? Write to Feliciano.') };
 }
@@ -218,7 +219,7 @@ function showAbout() {
   document.querySelector('.ovl.about')?.remove();
   const d = overlay('about'), c = el('div', 'acard');
   c.innerHTML = `<button class="ghost small x">✕</button><img class="nlogo" src="logo.svg" alt=""><h2>${T('About PRECISION')}</h2>
-    <table><tr><th>${T('Version')}</th><td>${esc(S.version || '1.6.0')}${PLUGIN ? ' · ' + esc(($('pDev').textContent || '').replace('♪ ', '').split(' ')[0]) : ''}</td></tr>
+    <table><tr><th>${T('Version')}</th><td>${esc(S.version || '1.6.1')}${PLUGIN ? ' · ' + esc(($('pDev').textContent || '').replace('♪ ', '').split(' ')[0]) : ''}</td></tr>
     <tr><th>${T('License')}</th><td>${T('Free and open source software · GNU AGPL-3.0. You may use it for commercial releases, study it, modify it and share it under the same license.')}</td></tr>
     ${accountRow()}
     <tr><th>${T('Status')}</th><td class="lst">${licStatus()}${LIC && LIC.email ? ' — ' + esc(LIC.email) : ''}</td></tr></table>
@@ -245,9 +246,29 @@ function showAbout() {
 }
 $('brand').onclick = showAbout;
 
+// 13/12/2026: all'apertura PRECISION chiede da solo se l'email e' di un supporter (prima serviva "Controlla" in Informazioni).
+// Scrive solo le risposte positive: senza rete resta tutto com'e'. Chi ha gia' la scritta la ricontrolla in sottofondo, al massimo una volta
+// ogni 12 ore. Per gli altri si aspettano 4 secondi; se la risposta arriva dopo vale lo stesso e chiude la finestra di sostegno.
+async function autoSupporter() {
+  if (LIC && LIC.owner) return;
+  const known = !!(LIC && LIC.licensed && LIC.label);
+  if (known && Math.abs(Date.now() - Date.parse(LIC.checked || 0)) < 12 * 3600e3) return;
+  const email = String((LIC && LIC.licensed && LIC.email) || ACCOUNT.email || '').trim().toLowerCase(); if (!email || !P.licensePost) return;
+  const ask = (async () => {
+    try {
+      const t = await P.licensePost({ action: 'status', email, version: 'PRECISION ' + (S.version || '') }), j = t ? JSON.parse(t) : null;
+      if (!j || !(j.ok && (j.donor || (Array.isArray(j.products) && j.products.includes('precision'))))) return;
+      const label = String(j.label || '').replace(/[^A-Za-z0-9 ,-]/g, '').slice(0, 90);
+      LIC = { email, licensed: true, label: label || (LIC && LIC.email === email && LIC.label) || '', owner: false, checked: new Date().toISOString() }; saveLic();
+      const nag = document.querySelector('.ovl.nag'); if (nag && nag.__close) nag.__close();
+    } catch (e) {}
+  })();
+  if (!known) await Promise.race([ask, new Promise(r => setTimeout(r, 4000))]);
+}
 // ---------- dopo l'avvio: prima il sostegno (se dovuto), poi la guida la prima volta
 async function afterStart() {
   await ensureAccount();  // email obbligatoria (email.js): prima di tutto il resto
+  await autoSupporter();
   let nagDue = !(LIC && LIC.licensed);
   if (nagDue && P.nagState) { try { nagDue = !(await P.nagState()); } catch (e) {} }
   if (nagDue && !window.__noNag) await showNag();

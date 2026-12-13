@@ -92,8 +92,24 @@ define plug_resources
 endef
 
 AU_SHARED := $(PLUG_OBJ)/au/PrecisionAU.o $(PLUG_OBJ)/core.o $(PLUG_OBJ)/account.o $(PLUG_OBJ)/account-net.o $(ENGINE_OBJ)
+# Logic tiene in memoria il nome dell'AU finche' l'intero "version" di AudioComponents non cambia (12/12/2026): la build si
+# ferma se quell'intero (maggiore*65536 + minore*256 + correzione), gli Info.plist o il VST3 non seguono la versione del plugin
+.PHONY: au-version
+au-version:
+	@v=$$(sed -n 's/.*kPluginVersion = "\([0-9.]*\)".*/\1/p' plugin/core/PluginCore.cpp | head -1); \
+	want=$$(echo "$$v" | awk -F. 'NF==3 {print $$1*65536 + $$2*256 + $$3}'); P=/usr/libexec/PlistBuddy; err=0; \
+	[ -n "$$want" ] || { echo "ERRORE: versione non trovata in plugin/core/PluginCore.cpp"; exit 1; }; \
+	dice() { [ "$$2" = "$$3" ] || { echo "ERRORE: $$1 e' $$2, deve essere $$3 (versione $$v)"; err=1; }; }; \
+	for f in plugin/au/Info.plist plugin/vst3/Info.plist; do for k in CFBundleShortVersionString CFBundleVersion; do \
+	  dice "$$f $$k" "$$($$P -c "Print $$k" $$f)" "$$v"; done; done; \
+	dice "plugin/au/Info.plist AudioComponents version" "$$($$P -c 'Print AudioComponents:0:version' plugin/au/Info.plist)" "$$want"; \
+	grep "kVstVersionString" plugin/vst3/PrecisionVST3.cpp | grep -q "\"$$v\", kVstVersionString" || { echo "ERRORE: plugin/vst3/PrecisionVST3.cpp non dichiara la versione $$v"; err=1; }; \
+	grep -q "<key>version</key><integer>$$want<" tools/suite-info.cpp && grep -q "<key>CFBundleShortVersionString</key><string>$$v<" tools/suite-info.cpp \
+	  || { echo "ERRORE: tools/suite-info.cpp (plist della Suite) non dichiara $$v / $$want"; err=1; }; \
+	exit $$err
+
 AU_OBJ := $(AU_SHARED) $(PLUG_OBJ)/au/PrecisionAUView.o $(PLUG_OBJ)/ui-au.o $(PLUG_OBJ)/edition.o
-$(PLUG_OUT)/au.stamp: $(AU_OBJ) plugin/au/Info.plist plugin/au/exports.txt $(UI_FILES)
+$(PLUG_OUT)/au.stamp: $(AU_OBJ) plugin/au/Info.plist plugin/au/exports.txt $(UI_FILES) | au-version
 	@mkdir -p "$(AU_BUNDLE)/Contents/MacOS"
 	cp plugin/au/Info.plist "$(AU_BUNDLE)/Contents/Info.plist"
 	printf 'BNDL????' > "$(AU_BUNDLE)/Contents/PkgInfo"

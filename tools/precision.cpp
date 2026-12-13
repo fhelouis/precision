@@ -23,7 +23,7 @@
 
 using namespace precision;
 
-static const char* kVersion = "1.6.0";
+static const char* kVersion = "1.6.1";
 
 static void usage() {
     std::printf(

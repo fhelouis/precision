@@ -75,7 +75,7 @@ la loro posizione in `peqPos` (partenza 2, dopo l'EQ) e `colorPos` (partenza 5, 
 7. **Protezione della voce** (1.4): la voce non deve mai scendere quando entra il beat (Katz, cap. 9; Olhsson:
    entro circa 0,5 dB). La voce isolata con HTDemucs (in parallelo agli altri stadi) dice dove la voce è sola e dove
    c'è il beat; se il calo supera 0,7 dB si alleggerisce il Glue e poi si cerca per bisezione la spinta più alta
-   nel limiter che tiene ferma la voce. Su 17 marzo (GEDEM): 0,4-0,6 dB contro 1,8 dB del master fatto a mano.
+   nel limiter che tiene ferma la voce. Su un brano rap di prova: 0,4-0,6 dB contro 1,8 dB del master fatto a mano.
 
 Velocità (1.4): i render di misura dividono il brano in spezzoni paralleli (3 s di rincorsa ciascuno); il render
 finale resta intero. Master automatico completo di un brano di 3 minuti: circa 75 s (prima circa 4 minuti).
@@ -83,7 +83,7 @@ finale resta intero. Master automatico completo di un brano di 3 minuti: circa 7
 | Genere | Obiettivo | EQ (soglia / max) | Compressione | Bassi mono | Rilascio limiter |
 |---|---|---|---|---|---|
 | Neutro | −14 LUFS | 1,5 / ±3 dB | rapporto ×1,0 | 120 Hz | 80 ms |
-| Rap / Hip hop | −9 LUFS | 1,5 / ±3 dB, bilanciamento dai master rap di GEDEM | ×1,15, attacchi rapidi | 150 Hz | 60 ms |
+| Rap / Hip hop | −9 LUFS | 1,5 / ±3 dB, bilanciamento da master rap di riferimento | ×1,15, attacchi rapidi | 150 Hz | 60 ms |
 | Elettronica | −8 LUFS | 1,5 / ±3 dB, più sub-bassi | ×1,1 | 140 Hz | 50 ms |
 | Ambient sperimentale | −16 LUFS | 2 / ±2 dB | ×0,7, tempi lenti | 80 Hz | 200 ms |
 | Classica | −18 LUFS | 2,5 / ±1,5 dB | spenta | spento | 300 ms |

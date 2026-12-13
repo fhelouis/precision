@@ -63,7 +63,7 @@
 using namespace precision;
 using Buffer = precision::AudioBuffer;  // AudioBuffer da solo è anche un tipo di CoreAudio
 
-static const char* kVersion = "1.6.0";
+static const char* kVersion = "1.6.1";
 static const int kMaxBlock = 8192;
 static const int kRing = 16384;   // ultimi campioni ascoltati, per le visualizzazioni dal vivo
 

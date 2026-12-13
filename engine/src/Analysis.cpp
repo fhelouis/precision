@@ -184,9 +184,9 @@ static std::string fmt(const char* f, double a, double b = 0) {
 }
 
 // Profili per genere: valori di partenza scelti da me (provvisori, da tarare all'ascolto), non presi da altri software.
-// Rap (1.5): bilanciamento fra i master rap di GEDEM (17 marzo, AREL X GEDEM, LUDWIG, SOUTHSIDE) e i master rap italiani
+// Rap (1.5): bilanciamento fra alcuni master rap di riferimento e i master rap italiani
 // misurati (Salmo, Marracash). L'aria resta a -3: i file di riferimento compressi (mp3, video) perdono gli alti e
-// spingerebbero a tagliare le "s"; il master del 17 marzo di Feliciano ha aria -2,1.
+// spingerebbero a tagliare le "s"; il master di riferimento ha aria -2,1.
 static const StyleProfile kProfiles[] = {
     // id                 key           nome                     LUFS  bilanciamento               soglia max  comp  xRapp perc  attacco        rilascio         largh  mono  rilLim hpf
     {Style::Neutral,    "neutral",    "Neutral",               -14, {2.0, 1.0, 0, -4.5, -9.0},  1.5, 3.0, true, 1.00, 0.80, {30, 15, 5},  {200, 120, 80},  1.15, 120,  80, 25},
@@ -252,7 +252,7 @@ static double voiceActivity(const AudioBuffer& in) {
 static Style heuristicStyle(const Analysis& a, double voice, double subVsMid) {
     // Soglie provvisorie, da tarare su brani veri.
     // 04/12: solo la macrodinamica (LRA) indica ambient/classica. Un PLR alto da solo e' il segno di un mix non ancora
-    // masterizzato (17 MARZO: PLR 18, LRA 9), non di un brano ambient: in Ableton il plugin lo prendeva per ambient a -16 LUFS.
+    // masterizzato (un brano rap di prova: PLR 18, LRA 9), non di un brano ambient: in Ableton il plugin lo prendeva per ambient a -16 LUFS.
     if (a.lra >= 10 && voice < 0.3) return subVsMid < 1.0 ? Style::Classical : Style::Ambient;
     if (voice >= 0.45 && subVsMid >= 1.0) return Style::Rap;
     if (subVsMid >= 2.5) return Style::Electronic;
@@ -308,9 +308,9 @@ static StyleGuess guessStyle15(const AudioBuffer& in, const Analysis& a, const Y
             g.genre[int(Style::Ambient)] = amb;
             g.genre[int(Style::Classical)] = cla;
             // 04/12: YAMNet da' quasi tutto a "Music" (70-95 %), i generi restano bassi anche quando sono netti: nei rap di
-            // GEDEM e in 17 MARZO Hip hop/Rapping 0,02-0,05 contro meno di 0,006 per gli altri generi. La vecchia soglia
+            // prova Hip hop/Rapping 0,02-0,05 contro meno di 0,006 per gli altri generi. La vecchia soglia
             // assoluta 0,06 non scattava mai. Ora vince il genere che supera di 1,5 volte tutti gli altri (pop, rock, folk... =
-            // "altro": profilo neutro), con un minimo di 0,006 (anche i 30 s di intro di 17 MARZO: rap 0,008).
+            // "altro": profilo neutro), con un minimo di 0,006 (anche i 30 s di intro di un brano rap di prova: rap 0,008).
             const double other = score({"Pop music", "Rock music", "Folk music", "Country", "Jazz", "Blues", "Reggae",
                                         "Heavy metal", "Punk rock", "Music of Latin America", "Soul music"});
             Style best = Style::Neutral;
@@ -439,8 +439,8 @@ ReferenceProfile describeReference(const AudioBuffer& ref) {
 // glueHpf: passa-alto del rivelatore del Glue (cassa e 808 non fanno pompare voce e mix); limRelease: rilascio minimo (ms);
 // lraKeep: quota della LRA del mix che il master deve conservare (macrodinamica)
 // 1.5: colorGr = riduzione del compressore colorato (stile vari-mu da mastering); mb = multibanda solo se serve davvero.
-// Studio sul 17 marzo (coerenza mix -> master per banda): il multibanda con attacco 30 ms / rilascio 150 ms distorceva
-// l'808 (residuo 60-150 Hz -9,7 dB contro -13,3 del master di Feliciano, -16 senza multibanda); clipper a 6 dB e nastro
+// Studio su un brano rap di prova (coerenza mix -> master per banda): il multibanda con attacco 30 ms / rilascio 150 ms distorceva
+// l'808 (residuo 60-150 Hz -9,7 dB contro -13,3 del master di riferimento, -16 senza multibanda); clipper a 6 dB e nastro
 // sommavano saturazione. Ora il loudness viene dai compressori lenti (Glue + Colore, ~2 dB ciascuno, come la catena
 // BC2 + vari-mu di Feliciano), il clipper prende al massimo 3 dB e il limitatore 4.
 struct StageProfile { double glueGr, glueAttack, glueRatio, tapeDrive, tapeMix, clipDb, mbPercentile, mbRatioMax, limBudget, glueHpf, limRelease, lraKeep, colorGr; bool mb; };
@@ -807,7 +807,7 @@ static Params allOff(Params p) {
 // 1.5: distorsione (non linearita') di una catena, per banda: coerenza fra un riferimento senza dinamica e l'uscita,
 // calcolata su blocchi di 1 s (cosi' i movimenti lenti dei compressori non contano). Valore = energia dell'uscita non
 // spiegata linearmente, in dB sotto il segnale (mediana dei blocchi). Piu' alto = piu' sporco. Bande: 50-150, 150-500,
-// 500-4000, 4000-12000 Hz. Sul 17 marzo: master di Feliciano bassi -13,3; PRECISION 1.4 bassi -9,7 (808 distorto).
+// 500-4000, 4000-12000 Hz. Su un brano rap di prova: master di riferimento bassi -13,3; PRECISION 1.4 bassi -9,7 (808 distorto).
 Distortion distortion(const AudioBuffer& ref, const AudioBuffer& out) {
     Distortion d;
     const int N = 2048, H = N / 2;
@@ -1411,11 +1411,11 @@ AutoResult autoMaster(const AudioBuffer& in, const AutoOptions& opt, const Param
     }
 
     // 6c. 1.5: guardia della saturazione. Si misura quanto la catena sporca i bassi e i medio-bassi (coerenza con un
-    //     riferimento senza dinamica, Distortion). Il master di Feliciano del 17 marzo sta a -13,3 dB nei bassi:
+    //     riferimento senza dinamica, Distortion). Il master di riferimento sta a -13,3 dB nei bassi:
     //     oltre -13 dB (bassi) o -11 dB (medio-bassi) si toglie prima clipper, poi loudness, a passi di 0,5 dB (max 4).
     if (std::isfinite(after.integrated)) {
         // riferimento = il mix stesso: la coerenza non cambia con l'EQ lineare, e cosi' conta tutto quel che la catena
-        // aggiunge (anche EQ dinamici e colore), come la misura fatta sul master di Feliciano
+        // aggiunge (anche EQ dinamici e colore), come la misura fatta sul master di riferimento
         const AudioBuffer& ref = in;
         auto dirty = [&](const Distortion& d) { return std::max(d.v[0] + 13.0, d.v[1] + 11.0); };
         Distortion d0 = distortion(ref, renderFast(in, p)), d = d0;

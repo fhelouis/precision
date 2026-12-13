@@ -9,8 +9,8 @@
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundlePackageType</key><string>BNDL</string>
 	<key>CFBundleSignature</key><string>????</string>
-	<key>CFBundleShortVersionString</key><string>1.6.0</string>
-	<key>CFBundleVersion</key><string>1.6.0</string>
+	<key>CFBundleShortVersionString</key><string>1.6.1</string>
+	<key>CFBundleVersion</key><string>1.6.1</string>
 	<key>LSMinimumSystemVersion</key><string>11.0</string>
 	<key>NSHumanReadableCopyright</key><string>FCP Plugins · Feliciano Chiriaco</string>
 	<key>AudioComponents</key>
@@ -21,7 +21,7 @@
 			<key>manufacturer</key><string>Fcpl</string>
 			<key>name</key><string>FCP Plugins: FCP PRECISION</string>
 			<key>description</key><string>Mastering con assistente e riconoscimento del genere</string>
-			<key>version</key><integer>67072</integer>
+			<key>version</key><integer>67073</integer>
 			<key>factoryFunction</key><string>PrecisionAUFactory</string>
 			<key>sandboxSafe</key><true/>
 			<key>tags</key><array><string>Effects</string><string>Dynamics</string><string>EQ</string></array>

@@ -89,7 +89,7 @@ const IT = {
   'Play the track in the DAW for the vectorscope': 'Fai suonare il brano nella DAW per il vectorscope',
   // guida, sostegno, licenza (extras.js)
   'Next': 'Avanti', 'Back': 'Indietro', 'Done': 'Fatto', 'Skip guide': 'Salta la guida', "Don't show again": 'Non mostrare più',
-  'All FCP': 'Tutti gli FCP', 'All FCP software (VIXER, FLUID, PRECISION and the others): 30 € in all.': 'Tutti i software FCP (VIXER, FLUID, PRECISION e gli altri): 30 € in tutto.',
+  'All FCP': 'Tutti gli FCP', 'All FCP software (VIXER, FLUID, PRECISION and the others): 30 € in a single donation.': 'Tutti i software FCP (VIXER, FLUID, PRECISION e gli altri): 30 € con una sola donazione.',
   'Continue': 'Continua', 'Another amount': 'Altro importo', 'Close': 'Chiudi', 'Check': 'Verifica', 'Checking…': 'Verifica…',
   'Download the source code': 'Scarica il codice sorgente', 'Manual (PDF)': 'Manuale (PDF)', 'Website': 'Sito',
   // 1.6: passive EQ a 8 bande, Stereo / Dual mono (Stereo, Dual mono, Link, boost, cut e Q restano in inglese)

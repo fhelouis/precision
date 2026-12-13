@@ -573,5 +573,5 @@ private:
 
 BEGIN_FACTORY_DEF("FCP Plugins", "", "")
 DEF_CLASS2(INLINE_UID_FROM_FUID(kPrecisionUid), PClassInfo::kManyInstances, kVstAudioEffectClass, kEd.name,
-           0, kEd.vst3Category, precision::isMother(kEd) ? "1.6.0b1" : "1.6.0", kVstVersionString, PrecisionVst::create)
+           0, kEd.vst3Category, "1.6.1", kVstVersionString, PrecisionVst::create)
 END_FACTORY

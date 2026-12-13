@@ -159,6 +159,6 @@ std::string editionBundleId(const EditionInfo& e, const char* format) {
     return b + format;
 }
 
-std::string editionVersion(const EditionInfo& e) { return isMother(e) ? "1.6.0-beta.1" : "1.6.0"; }
+std::string editionVersion(const EditionInfo&) { return "1.6.1"; }
 
 }  // namespace precision

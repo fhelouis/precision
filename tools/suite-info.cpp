@@ -37,8 +37,8 @@ static void plist(const EditionInfo& e, bool au) {
         "\t<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>\n"
         "\t<key>CFBundlePackageType</key><string>BNDL</string>\n"
         "\t<key>CFBundleSignature</key><string>\?\?\?\?</string>\n"
-        "\t<key>CFBundleShortVersionString</key><string>1.6.0</string>\n"
-        "\t<key>CFBundleVersion</key><string>1.6.0</string>\n"
+        "\t<key>CFBundleShortVersionString</key><string>1.6.1</string>\n"
+        "\t<key>CFBundleVersion</key><string>1.6.1</string>\n"
         "\t<key>LSMinimumSystemVersion</key><string>11.0</string>\n"
         "\t<key>NSHumanReadableCopyright</key><string>FCP Plugins · Feliciano Chiriaco</string>\n",
         xml(e.bundle).c_str(), editionBundleId(e, au ? "au" : "vst3").c_str(), xml(e.bundle).c_str());
@@ -50,7 +50,7 @@ static void plist(const EditionInfo& e, bool au) {
             "\t\t\t<key>manufacturer</key><string>Fcpl</string>\n"
             "\t\t\t<key>name</key><string>FCP Plugins: %s</string>\n"
             "\t\t\t<key>description</key><string>%s</string>\n"
-            "\t\t\t<key>version</key><integer>67072</integer>\n"
+            "\t\t\t<key>version</key><integer>67073</integer>\n"
             "\t\t\t<key>factoryFunction</key><string>PrecisionAUFactory</string>\n"
             "\t\t\t<key>sandboxSafe</key><true/>\n"
             "\t\t\t<key>tags</key><array><string>Effects</string>%s</array>\n"
