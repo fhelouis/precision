@@ -19,6 +19,7 @@
 #include <memory>
 #include <mutex>
 #include <sstream>
+#include <set>
 #include <string>
 #include <thread>
 
@@ -40,6 +41,7 @@ const char* const kLicenseUrl =
     "https://script.google.com/macros/s/AKfycbzcNs9qtD67_cmCjNOPdhsZIZLbBZHByu_RTJFM9QLEScBsRMWdf1kpXIr1FefgTRA/exec";
 const char* const kMessagesUrl = "https://felicianochiriaco.it/factory/messages.json";
 bool gNagShown = false;  // finestra di sostegno: una volta per processo della DAW
+std::set<std::string> gMsgClaimed;  // messaggi gia' mostrati in questo processo: solo nella prima istanza
 
 const UINT kMsgTask = WM_APP + 41;
 const wchar_t* const kClass = L"FCPPrecisionEditorVST3";
@@ -85,6 +87,7 @@ const char* const kBridgeJs = R"JS((() => {
     openUrl: u => call('openUrl', u),
     nagState: () => call('nagState').then(v => v === '1'),
     nagDone: () => call('nagDone'),
+    msgClaim: ids => call('msgClaim', ids.join('\n')).then(t => String(t || '').split('\n').filter(Boolean)),
     account: () => call('accountGet').then(t => { try { return JSON.parse(t); } catch (e) { return { email: '', valid: false }; } }),
     setAccount: (email, lang) => call('accountSet', JSON.stringify({ email, lang })).then(t => { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'failed' }; } })
   };
@@ -348,6 +351,14 @@ void onMessage(Editor* e, const std::string& json, ICoreWebView2WebMessageReceiv
     }
     if (kind == "nagState") { reply(e, id, q(gNagShown ? "1" : "0")); return; }
     if (kind == "nagDone") { gNagShown = true; reply(e, id, "null"); return; }
+    if (kind == "msgClaim") {  // restituisce solo gli id non ancora presi da un'altra istanza
+        std::string fresh, cur;
+        auto take = [&] { if (!cur.empty() && gMsgClaimed.insert(cur).second) fresh += (fresh.empty() ? "" : "\n") + cur; cur.clear(); };
+        for (char c : data) { if (c == '\n') take(); else cur += c; }
+        take();
+        reply(e, id, q(fresh));
+        return;
+    }
 
     std::lock_guard<std::mutex> g(link->m);
     PluginCore* core = link->core;

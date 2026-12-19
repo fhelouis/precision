@@ -170,6 +170,13 @@ $(BUILD)/editor_test: tests/editor_test.mm plugin/ui/WebEditor.mm plugin/core/Ac
 editor-test: $(BUILD)/editor_test
 	./$(BUILD)/editor_test app/ui
 
+# messaggi delle novita': solo nella prima istanza aperta (serve una sessione grafica: da lanciare dal Terminale)
+.PHONY: msg-once-test
+$(BUILD)/msg_once_test: tests/messaggi_una_volta_test.mm plugin/ui/WebEditor.mm plugin/core/AccountNet.mm $(CORE_SRC) $(CORE_HDR) $(ENGINE_SRC) $(ENGINE_HDR) | $(BUILD)
+	$(CXX) -std=c++17 -fobjc-arc -O1 -Iengine/include -o $@ tests/messaggi_una_volta_test.mm plugin/ui/WebEditor.mm plugin/core/AccountNet.mm $(CORE_SRC) $(ENGINE_SRC) $(PLUG_FW)
+msg-once-test: $(BUILD)/msg_once_test
+	./$(BUILD)/msg_once_test app/ui
+
 # installer .pkg: plugin AU + VST3 (+ app se costruita)
 pkg: plugins
 	installer/build-pkg.sh

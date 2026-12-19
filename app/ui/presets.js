@@ -217,7 +217,9 @@ setParam = function (id, v, send = true) { _setParamP(id, v, send); if (send && 
 showPresetName();
 
 // ---------- messaggi di Feliciano agli utenti (aggiornamenti, novita'): stesso file di VIXER e FCP Factory,
-// felicianochiriaco.it/factory/messages.json, prodotto "precision". Ogni messaggio si vede una volta.
+// felicianochiriaco.it/factory/messages.json, prodotto "precision". Ogni messaggio si vede una volta sola:
+// esce solo nella prima istanza che si apre (le altre istanze nella stessa DAW non lo mostrano) e conta come
+// visto appena compare, non quando si preme OK, cosi' non torna nemmeno nelle istanze aperte dopo.
 (() => {
   if (!P.messagesText) return;
   const verNum = v => { const m = String(v || '').match(/(\d+)\.(\d+)\.(\d+)/); return m ? +m[1] * 1e6 + +m[2] * 1e3 + +m[3] : null; };
@@ -233,11 +235,20 @@ showPresetName();
         && (!m.until || String(m.until) >= today)
         && (!m.minVersion || v == null || verNum(m.minVersion) == null || v >= verNum(m.minVersion))
         && (!m.maxVersion || v == null || verNum(m.maxVersion) == null || v <= verNum(m.maxVersion))).slice(0, 3);
-      const seenAdd = id => { if (!seen.includes(id)) { seen.push(id); P.storeSet('msgseen', JSON.stringify(seen.slice(-200))); } };
+      if (!list.length) return;
+      if (P.msgClaim) {  // nel plugin: un'altra istanza della DAW li ha gia' presi? allora qui non escono
+        const mine = await P.msgClaim(list.map(m => String(m.id))).catch(() => []);
+        list = list.filter(m => mine.includes(String(m.id)));
+        if (!list.length) return;
+      }
+      // rileggo il file subito prima di scrivere: un'altra istanza (o l'app) puo' averne aggiunti nel frattempo
+      try { seen = [...new Set([...(JSON.parse(await P.store('msgseen')) || []), ...seen])]; } catch (e) {}
+      list.forEach(m => { const id = String(m.id); if (!seen.includes(id)) seen.push(id); });
+      P.storeSet('msgseen', JSON.stringify(seen.slice(-200)));
       const show = () => {
         if (!list.length) return;
         if (busy()) { setTimeout(show, 2000); return; }
-        const m = list.shift(), id = String(m.id);
+        const m = list.shift();
         const url = /^https:\/\/([\w-]+\.)*felicianochiriaco\.it\//.test(m.url || '') ? m.url : '';
         const o = document.createElement('div'); o.className = 'ovl nag fcpmsg';
         o.innerHTML = `<div class="ncard"><div class="mfrom">${esc(T('MESSAGE FROM FELICIANO'))}</div><h2></h2><p class="mtxt"></p>
@@ -245,7 +256,7 @@ showPresetName();
         o.querySelector('h2').textContent = String(m.title || '').slice(0, 120);
         o.querySelector('.mtxt').textContent = String(m.text || '').slice(0, 1200);
         if (url) o.querySelector('[data-k=go]').textContent = String(m.button || T('Open')).slice(0, 40);
-        const done = go => { seenAdd(id); o.remove(); if (go && url) P.openUrl(url); setTimeout(show, 400); };
+        const done = go => { o.remove(); if (go && url) P.openUrl(url); setTimeout(show, 400); };
         o.querySelector('[data-k=ok]').onclick = () => done(false);
         if (url) o.querySelector('[data-k=go]').onclick = () => done(true);
         document.body.append(o);

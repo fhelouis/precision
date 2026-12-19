@@ -33,6 +33,8 @@ static NSString* const kLicenseUrl =
 static bool gNagShown = false;
 // Messaggi di Feliciano agli utenti (stesso file di VIXER e FCP Factory, sola lettura, nessun dato inviato).
 static NSString* const kMessagesUrl = @"https://felicianochiriaco.it/factory/messages.json";
+// Messaggi gia' mostrati in questo processo della DAW: escono solo nella prima istanza che li apre.
+static NSMutableSet<NSString*>* gMsgClaimed = nil;
 
 // File condivisi da app e plugin: ~/Library/Application Support/FCP PRECISION/<nome>.json
 static NSString* storePath(NSString* name) {
@@ -73,6 +75,7 @@ static NSString* const kBridgeJs =
      "    openUrl: u => call('openUrl', u),\n"
      "    nagState: () => call('nagState').then(v => v === '1'),\n"
      "    nagDone: () => call('nagDone'),\n"
+     "    msgClaim: ids => call('msgClaim', ids.join('\\n')).then(t => String(t || '').split('\\n').filter(Boolean)),\n"
      "    account: () => call('accountGet').then(t => { try { return JSON.parse(t); } catch (e) { return { email: '', valid: false }; } }),\n"
      "    setAccount: (email, lang) => call('accountSet', JSON.stringify({ email, lang })).then(t => { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'failed' }; } })\n"
      "  };\n"
@@ -232,6 +235,14 @@ static NSString* const kBridgeJs =
     }
     if ([kind isEqualToString:@"nagState"]) { reply(gNagShown ? @"1" : @"0", nil); return; }
     if ([kind isEqualToString:@"nagDone"]) { gNagShown = true; reply(nil, nil); return; }
+    if ([kind isEqualToString:@"msgClaim"]) {  // restituisce solo gli id non ancora presi da un'altra istanza
+        if (!gMsgClaimed) gMsgClaimed = [NSMutableSet set];
+        NSMutableArray* fresh = [NSMutableArray array];
+        for (NSString* mid in [data componentsSeparatedByString:@"\n"])
+            if (mid.length && ![gMsgClaimed containsObject:mid]) { [gMsgClaimed addObject:mid]; [fresh addObject:mid]; }
+        reply([fresh componentsJoinedByString:@"\n"], nil);
+        return;
+    }
     if ([kind isEqualToString:@"reveal"]) {
         if (data.length) [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:@[ [NSURL fileURLWithPath:data] ]];
         reply(nil, nil);

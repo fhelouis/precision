@@ -159,6 +159,6 @@ std::string editionBundleId(const EditionInfo& e, const char* format) {
     return b + format;
 }
 
-std::string editionVersion(const EditionInfo&) { return "1.6.1"; }
+std::string editionVersion(const EditionInfo&) { return "1.6.2"; }
 
 }  // namespace precision

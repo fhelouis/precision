@@ -125,7 +125,17 @@ function showGuide() {
   document.querySelector('.ovl.guide')?.remove();
   const steps = guideSteps(); let i = 0;
   const d = overlay('guide'), hole = el('div', 'ghole'), card = el('div', 'gcard');
-  d.append(hole, card);
+  const NS = 'http://www.w3.org/2000/svg', veil = document.createElementNS(NS, 'svg'), vp = document.createElementNS(NS, 'path');
+  veil.setAttribute('class', 'gveil'); veil.append(vp);
+  d.append(veil, hole, card);
+  // velo scuro su tutta la finestra tranne il riquadro della zona (rettangolo arrotondato ritagliato, regola evenodd)
+  const veilAt = (x, y, w, h) => {
+    const W = innerWidth, H = innerHeight, k = Math.min(10, w / 2, h / 2);
+    veil.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    vp.setAttribute('d', `M0 0H${W}V${H}H0Z M${x + k} ${y}H${x + w - k}A${k} ${k} 0 0 1 ${x + w} ${y + k}V${y + h - k}A${k} ${k} 0 0 1 ${x + w - k} ${y + h}`
+      + `H${x + k}A${k} ${k} 0 0 1 ${x} ${y + h - k}V${y + k}A${k} ${k} 0 0 1 ${x + k} ${y}Z`);
+  };
+  addEventListener('resize', () => { if (d.isConnected) show(); });
   const end = () => { d.remove(); PREFS.guideDone = true; savePrefs(); };
   const show = () => {
     const st = steps[i];
@@ -139,15 +149,16 @@ function showGuide() {
     next.onclick = () => { if (i === steps.length - 1) end(); else { i++; show(); } };
     nav.append(skip, next); card.append(nav);
     if (tg) {
-      const r = tg.getBoundingClientRect(), pad = 6;
-      Object.assign(hole.style, { display: 'block', left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + 2 * pad + 'px', height: r.height + 2 * pad + 'px' });
+      const r = tg.getBoundingClientRect(), pad = 6, hx = r.left - pad, hy = r.top - pad, hw = r.width + 2 * pad, hh = r.height + 2 * pad;
+      Object.assign(hole.style, { display: 'block', left: hx + 'px', top: hy + 'px', width: hw + 'px', height: hh + 'px' });
+      veil.style.display = ''; veilAt(hx, hy, hw, hh);
       const cw = 380, ch = card.offsetHeight || 170, W = innerWidth, H = innerHeight;
       let x = Math.min(W - cw - 16, Math.max(16, r.left)), y = r.bottom + 14;
       if (y + ch > H - 10) y = Math.max(10, r.top - ch - 14);
       if (r.height > H * 0.5) { y = Math.max(10, Math.min(H - ch - 10, r.top + 20)); x = r.left > W / 2 ? Math.max(16, r.left - cw - 18) : Math.min(W - cw - 16, r.right + 18); }
       Object.assign(card.style, { left: x + 'px', top: y + 'px', transform: 'none' });
     } else {
-      hole.style.display = 'none';
+      hole.style.display = 'none'; veil.style.display = 'none';
       Object.assign(card.style, { left: '50%', top: '50%', transform: 'translate(-50%,-50%)' });
     }
     next.focus();
@@ -219,7 +230,7 @@ function showAbout() {
   document.querySelector('.ovl.about')?.remove();
   const d = overlay('about'), c = el('div', 'acard');
   c.innerHTML = `<button class="ghost small x">✕</button><img class="nlogo" src="logo.svg" alt=""><h2>${T('About PRECISION')}</h2>
-    <table><tr><th>${T('Version')}</th><td>${esc(S.version || '1.6.1')}${PLUGIN ? ' · ' + esc(($('pDev').textContent || '').replace('♪ ', '').split(' ')[0]) : ''}</td></tr>
+    <table><tr><th>${T('Version')}</th><td>${esc(S.version || '1.6.2')}${PLUGIN ? ' · ' + esc(($('pDev').textContent || '').replace('♪ ', '').split(' ')[0]) : ''}</td></tr>
     <tr><th>${T('License')}</th><td>${T('Free and open source software · GNU AGPL-3.0. You may use it for commercial releases, study it, modify it and share it under the same license.')}</td></tr>
     ${accountRow()}
     <tr><th>${T('Status')}</th><td class="lst">${licStatus()}${LIC && LIC.email ? ' — ' + esc(LIC.email) : ''}</td></tr></table>

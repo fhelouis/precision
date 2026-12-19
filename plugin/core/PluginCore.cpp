@@ -17,7 +17,7 @@
 
 namespace precision {
 
-static const char* kPluginVersion = "1.6.1";
+static const char* kPluginVersion = "1.6.2";
 
 // ---------- modello YAMNet: uno solo per processo, caricato alla prima richiesta
 static void modelAnchor() {}
